@@ -1,0 +1,3204 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitabResbob · Arsip Independen v5.4.4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       KITABRESBOB VER 5.4.4 — ULTRA-TRANSPARENT LIQUID GLASS SYSTEM
+       Static optical refraction only. Zero scroll-triggered glare/shimmer.
+       Zero horizontal overflow across 360px–1440px viewports.
+       ========================================================================== */
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Dark Theme (Default) */
+      --bg: #07080b;
+      --bg-mesh-1: rgba(56, 189, 248, 0.16);
+      --bg-mesh-2: rgba(168, 85, 247, 0.13);
+      --bg-mesh-3: rgba(244, 63, 94, 0.10);
+
+      --text: #f4f5f7;
+      --text-2: #a1a8b5;
+      --text-3: #6c7484;
+
+      --accent: #f4f5f7;
+      --accent-ink: #07080b;
+      --brand: #38bdf8;
+      --danger: #fb7185;
+      --success: #34d399;
+      --warn: #fbbf24;
+
+      /* Ultra-Transparent Liquid Glass Tokens */
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-strong: rgba(16, 18, 26, 0.78);
+      --glass-card: rgba(255, 255, 255, 0.045);
+      --glass-card-hover: rgba(255, 255, 255, 0.085);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-strong: rgba(255, 255, 255, 0.28);
+      --glass-rim-top: rgba(255, 255, 255, 0.35);
+      --glass-rim-bottom: rgba(255, 255, 255, 0.08);
+      --glass-chromatic: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(56,189,248,0.16) 36%, rgba(255,255,255,0.05) 68%, rgba(244,114,182,0.16) 100%);
+      --glass-shadow: 0 12px 38px -12px rgba(0, 0, 0, 0.62), 0 2px 10px rgba(0, 0, 0, 0.28);
+      --pill-active-bg: rgba(255, 255, 255, 0.14);
+
+      --radius-xl: 1.75rem;
+      --radius-lg: 1.35rem;
+      --radius-md: 1rem;
+      --radius-sm: 0.75rem;
+      --radius-pill: 999px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #eef2f7;
+      --bg-mesh-1: rgba(56, 189, 248, 0.20);
+      --bg-mesh-2: rgba(168, 85, 247, 0.14);
+      --bg-mesh-3: rgba(251, 146, 60, 0.14);
+
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #64748b;
+
+      --accent: #0f172a;
+      --accent-ink: #ffffff;
+      --brand: #0284c7;
+      --danger: #e11d48;
+      --success: #059669;
+      --warn: #d97706;
+
+      --glass-bg: rgba(255, 255, 255, 0.38);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-card: rgba(255, 255, 255, 0.38);
+      --glass-card-hover: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(15, 23, 42, 0.12);
+      --glass-border-strong: rgba(15, 23, 42, 0.22);
+      --glass-rim-top: rgba(255, 255, 255, 0.92);
+      --glass-rim-bottom: rgba(15, 23, 42, 0.06);
+      --glass-chromatic: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(56,189,248,0.18) 40%, rgba(255,255,255,0.4) 70%, rgba(244,114,182,0.16) 100%);
+      --glass-shadow: 0 12px 34px -12px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.05);
+      --pill-active-bg: rgba(15, 23, 42, 0.09);
+    }
+
+    html[data-theme="paper"] {
+      --bg: #f4ede2;
+      --bg-mesh-1: rgba(217, 119, 6, 0.14);
+      --bg-mesh-2: rgba(180, 83, 9, 0.10);
+      --bg-mesh-3: rgba(120, 113, 108, 0.10);
+
+      --text: #29221c;
+      --text-2: #5c5147;
+      --text-3: #85786b;
+
+      --accent: #29221c;
+      --accent-ink: #fbf7f0;
+      --brand: #b45309;
+      --danger: #be123c;
+      --success: #047857;
+      --warn: #b45309;
+
+      --glass-bg: rgba(248, 242, 230, 0.42);
+      --glass-bg-strong: rgba(251, 247, 240, 0.88);
+      --glass-card: rgba(248, 242, 230, 0.44);
+      --glass-card-hover: rgba(255, 252, 245, 0.68);
+      --glass-border: rgba(41, 34, 28, 0.13);
+      --glass-border-strong: rgba(41, 34, 28, 0.22);
+      --glass-rim-top: rgba(255, 255, 255, 0.88);
+      --glass-rim-bottom: rgba(41, 34, 28, 0.06);
+      --glass-chromatic: linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(217,119,6,0.16) 45%, rgba(255,255,255,0.35) 100%);
+      --glass-shadow: 0 12px 32px -12px rgba(41, 34, 28, 0.13), 0 2px 8px rgba(41, 34, 28, 0.05);
+      --pill-active-bg: rgba(41, 34, 28, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      overflow-x: clip;
+      width: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Ambient Static Optical Mesh Backdrop */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 12%, var(--bg-mesh-1), transparent 45%),
+        radial-gradient(circle at 86% 24%, var(--bg-mesh-2), transparent 48%),
+        radial-gradient(circle at 50% 88%, var(--bg-mesh-3), transparent 52%);
+    }
+
+    /* Ultra-Transparent Liquid Glass Surfaces */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(215%) brightness(1.04);
+      -webkit-backdrop-filter: blur(22px) saturate(215%) brightness(1.04);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-rim-top),
+        inset 0 -0.5px 0 var(--glass-rim-bottom),
+        var(--glass-shadow);
+    }
+
+    .liquid-card {
+      position: relative;
+      background: var(--glass-card);
+      backdrop-filter: blur(22px) saturate(215%) brightness(1.04);
+      -webkit-backdrop-filter: blur(22px) saturate(215%) brightness(1.04);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        inset 0 1px 0 var(--glass-rim-top),
+        inset 0 -0.5px 0 var(--glass-rim-bottom),
+        0 8px 28px -12px rgba(0, 0, 0, 0.28);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .liquid-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--glass-chromatic);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn-pill:hover { background: var(--glass-card-hover); border-color: var(--glass-border-strong); }
+    .btn-pill:active { transform: scale(0.97); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      padding: 0.54rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-icon {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+    .btn-icon:hover { background: var(--glass-card-hover); border-color: var(--glass-border-strong); }
+    .btn-icon:active { transform: scale(0.94); }
+
+    .btn-danger {
+      border-color: rgba(251, 113, 133, 0.38);
+      color: var(--danger);
+      background: rgba(251, 113, 133, 0.09);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.24rem 0.62rem;
+      border-radius: var(--radius-pill);
+      background: var(--pill-active-bg);
+      color: var(--text-2);
+      border: 1px solid var(--glass-border);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       TOP FLOATING LIQUID GLASS NAVBAR
+       ========================================================================== */
+    .topbar-wrap {
+      position: fixed;
+      top: 0.85rem;
+      left: 0;
+      right: 0;
+      z-index: 400;
+      display: flex;
+      justify-content: center;
+      padding: 0 0.85rem;
+      pointer-events: none;
+    }
+
+    .topbar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 62rem;
+      height: 3.4rem;
+      border-radius: var(--radius-pill);
+      padding: 0 0.6rem 0 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.025em;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .brand-dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--text);
+      box-shadow: 0 0 12px var(--brand);
+    }
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.45rem;
+      border-radius: var(--radius-pill);
+      background: var(--pill-active-bg);
+      color: var(--text-2);
+    }
+
+    .desktop-nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.25rem;
+      border-radius: var(--radius-pill);
+      background: rgba(128, 128, 128, 0.08);
+      border: 1px solid var(--glass-border);
+    }
+    .desktop-nav-pill {
+      position: absolute;
+      top: 0.25rem;
+      left: 0.25rem;
+      height: calc(100% - 0.5rem);
+      border-radius: var(--radius-pill);
+      background: var(--pill-active-bg);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .nav-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.42rem 0.88rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+    .nav-btn.active { color: var(--text); font-weight: 700; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       MOBILE FLOATING BOTTOM BAR (5 TABS + SLIDING PILL)
+       ========================================================================== */
+    .mobile-bar-wrap {
+      display: none;
+      position: fixed;
+      bottom: 0.85rem;
+      left: 0;
+      right: 0;
+      z-index: 400;
+      padding: 0 0.75rem;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .mobile-bar {
+      pointer-events: auto;
+      position: relative;
+      width: 100%;
+      max-width: 28rem;
+      height: 3.9rem;
+      border-radius: var(--radius-pill);
+      padding: 0.3rem;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+    }
+    .mobile-pill {
+      position: absolute;
+      top: 0.3rem;
+      left: 0.3rem;
+      width: calc((100% - 0.6rem) / 5);
+      height: calc(100% - 0.6rem);
+      border-radius: var(--radius-pill);
+      background: var(--pill-active-bg);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .mob-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      height: 100%;
+      cursor: pointer;
+      font-size: 0.66rem;
+      font-weight: 500;
+      padding: 0;
+    }
+    .mob-btn.active { color: var(--text); font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+      .mobile-bar-wrap { display: flex; }
+      main.app-main { padding-bottom: 6.5rem !important; }
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & VIEWS
+       ========================================================================== */
+    main.app-main {
+      width: 100%;
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: 5.2rem 1rem 4rem;
+      min-width: 0;
+    }
+
+    .view { display: none; animation: fadeIn 0.2s ease; min-width: 0; max-width: 100%; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.025em; margin: 0; }
+    .section-sub { font-size: 0.85rem; color: var(--text-2); margin: 0.25rem 0 0; }
+
+    /* ==========================================================================
+       TAB 1: BERANDA
+       ========================================================================== */
+    .hero-card { padding: 1.65rem 1.5rem; margin-bottom: 1.1rem; }
+    .hero-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .hero-quote {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.42;
+      font-weight: 400;
+      margin: 0 0 1.2rem;
+      word-break: break-word;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    @media (max-width: 520px) { .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; } }
+    .stat-box { padding: 1rem; }
+    .stat-num { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
+    .stat-lbl { font-size: 0.76rem; color: var(--text-2); margin-top: 0.15rem; }
+
+    /* Creator QR Donation Card */
+    .qr-card {
+      padding: 1.35rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    @media (max-width: 560px) { .qr-card { flex-direction: column; align-items: flex-start; } }
+    .qr-thumb-box {
+      width: 7.2rem;
+      height: 7.2rem;
+      border-radius: 1rem;
+      background: #ffffff;
+      padding: 0.45rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s ease;
+    }
+    .qr-thumb-box:hover { transform: scale(1.03); }
+    .qr-thumb-box canvas, .qr-thumb-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 0.5rem; }
+
+    /* ==========================================================================
+       TAB 2: PASAL
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .search-input-wrap { flex: 1; min-width: 12rem; position: relative; }
+    .search-input {
+      width: 100%;
+      height: 2.55rem;
+      padding: 0 0.9rem 0 2.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--glass-border-strong); }
+    .search-icon { position: absolute; left: 0.82rem; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+
+    .chip-row {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.9rem;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 0.38rem 0.78rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-2);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    @media (max-width: 680px) { .quotes-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    .quote-card {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .quote-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .quote-pasal { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--text-2); }
+    .quote-text { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.56; margin: 0; word-break: break-word; }
+    .quote-text.censored { filter: blur(6px); cursor: pointer; transition: filter 0.2s; }
+    .quote-text.censored.revealed { filter: none; }
+    .quote-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--glass-border);
+      flex-wrap: wrap;
+    }
+    .quote-actions { display: flex; align-items: center; gap: 0.2rem; }
+    .mini-act {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.6rem;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      font-size: 0.92rem;
+    }
+    .mini-act:hover { background: var(--pill-active-bg); color: var(--text); }
+    .mini-act.fav-on { color: var(--danger); }
+
+    .compact-list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .compact-row {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       TAB 3: GALERI (25 WALLPAPERS + 4-RATIO EXPORT)
+       ========================================================================== */
+    .galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+      gap: 0.85rem;
+    }
+    @media (max-width: 480px) { .galeri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; } }
+
+    .wp-card { padding: 0.6rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.5rem; }
+    .wp-card:hover { transform: translateY(-2px); border-color: var(--glass-border-strong); }
+    .wp-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      background: #0b0c10;
+      border: 1px solid var(--glass-border);
+    }
+    .wp-thumb-wrap.r-1-1 { aspect-ratio: 1 / 1; }
+    .wp-thumb-wrap.r-4-5 { aspect-ratio: 4 / 5; }
+    .wp-thumb-wrap.r-9-16 { aspect-ratio: 9 / 16; }
+    .wp-thumb-wrap.r-16-9 { aspect-ratio: 16 / 9; }
+    .wp-thumb-wrap canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .wp-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0 0.15rem; }
+    .wp-name { font-size: 0.78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wp-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-3); flex-shrink: 0; }
+
+    /* ==========================================================================
+       TAB 4: LAB (STRICT ZERO-OVERFLOW STUDIO PNG, QUIZ, KAMUS, SEJARAH)
+       ========================================================================== */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.35rem;
+      padding: 0.3rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.1rem;
+    }
+    @media (max-width: 560px) { .seg-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--radius-lg); } }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.55rem 0.6rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .seg-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 var(--glass-rim-top);
+    }
+
+    .lab-panel { display: none; min-width: 0; max-width: 100%; }
+    .lab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.1rem;
+      align-items: start;
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 820px) {
+      .studio-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .studio-preview-box {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .studio-preview-box canvas {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 0.9rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--glass-border);
+    }
+
+    .studio-controls {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .control-group { min-width: 0; max-width: 100%; }
+    .ctrl-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Custom Liquid Glass Dropdown Trigger & Fixed Portal */
+    .lg-dropdown-trigger {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .lg-dropdown-trigger:hover { background: var(--glass-card-hover); border-color: var(--glass-border-strong); }
+    .lg-trigger-main {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+    .lg-trigger-text {
+      font-size: 0.84rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .lg-swatch {
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .portal-menu {
+      position: fixed;
+      z-index: 960;
+      display: none;
+      flex-direction: column;
+      padding: 0.4rem;
+      border-radius: 1.15rem;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(215%) brightness(1.04);
+      -webkit-backdrop-filter: blur(24px) saturate(215%) brightness(1.04);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 22px 54px rgba(0, 0, 0, 0.52);
+      max-height: 21rem;
+      overflow: hidden;
+    }
+    .portal-menu.open { display: flex; animation: fadeIn 0.14s ease; }
+    .portal-search-wrap { padding: 0.25rem 0.25rem 0.45rem; flex-shrink: 0; }
+    .portal-search-input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--glass-border-strong);
+      background: var(--glass-card);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .portal-search-input:focus { border-color: var(--brand); }
+    .portal-list { display: flex; flex-direction: column; gap: 0.15rem; overflow-y: auto; flex: 1; }
+    .portal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+    }
+    .portal-item:hover, .portal-item.active { background: var(--pill-active-bg); }
+    .portal-item.active { font-weight: 600; }
+
+    /* Quiz Progress */
+    .quiz-progress-track {
+      width: 100%;
+      height: 0.4rem;
+      border-radius: 99px;
+      background: var(--pill-active-bg);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .quiz-progress-fill { height: 100%; border-radius: 99px; background: var(--brand); transition: width 0.25s ease; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .timeline::before { content: ""; position: absolute; left: 0.38rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--glass-border-strong); }
+    .tl-item { position: relative; padding: 1.05rem 1.15rem; }
+    .tl-item::after {
+      content: "";
+      position: absolute;
+      left: -1.28rem;
+      top: 1.35rem;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 2px solid var(--bg);
+    }
+
+    /* ==========================================================================
+       TAB 5: PENGATURAN & FOOTER
+       ========================================================================== */
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 720px) { .settings-grid { grid-template-columns: minmax(0, 1fr); } }
+    .settings-card { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+
+    .app-footer {
+      margin-top: 2.2rem;
+      padding: 1.1rem 0 0.5rem;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+    .secret-trigger { cursor: pointer; user-select: none; }
+    .secret-lock {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      opacity: 0.3;
+      cursor: pointer;
+      padding: 0.35rem;
+      border-radius: 0.5rem;
+      transition: opacity 0.2s;
+    }
+    .secret-lock:hover { opacity: 0.85; }
+
+    /* ==========================================================================
+       MODALS, SHEETS, SPOTLIGHT, FOKUS & TOAST
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 700;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .overlay.bottom { align-items: flex-end; }
+    .overlay.open { display: flex; animation: fadeIn 0.16s ease; }
+
+    .sheet {
+      width: 100%;
+      max-width: 34rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-xl);
+      padding: 1.1rem 1.25rem 1.4rem;
+      position: relative;
+      background: var(--glass-bg-strong);
+    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.9rem; }
+    .sheet-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+
+    /* Spotlight */
+    .spotlight-box { width: 100%; max-width: 38rem; border-radius: var(--radius-xl); overflow: hidden; margin-bottom: auto; margin-top: 8vh; background: var(--glass-bg-strong); }
+    .spotlight-input { width: 100%; padding: 1.1rem 1.25rem; border: none; border-bottom: 1px solid var(--glass-border); background: transparent; font-size: 1rem; outline: none; }
+    .spotlight-results { max-height: 55vh; overflow-y: auto; padding: 0.5rem; }
+    .spot-item { padding: 0.75rem 0.9rem; border-radius: 0.85rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.25rem; }
+    .spot-item:hover { background: var(--pill-active-bg); }
+
+    /* Mode Fokus */
+    #focusOverlay { position: fixed; inset: 0; z-index: 850; background: var(--bg); display: none; flex-direction: column; }
+    #focusOverlay.open { display: flex; }
+    .focus-top { position: fixed; top: 1rem; left: 1rem; right: 1rem; z-index: 10; display: flex; justify-content: space-between; pointer-events: none; }
+    .focus-top > * { pointer-events: auto; }
+    .focus-scroller { flex: 1; overflow-y: auto; scroll-snap-type: y mandatory; }
+    .focus-slide { height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.5rem; text-align: center; }
+
+    /* Forms & Code */
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .form-textarea { min-height: 5rem; resize: vertical; }
+    .form-input:focus, .form-textarea:focus { border-color: var(--glass-border-strong); }
+    .code-block {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      padding: 0.85rem;
+      border-radius: 0.85rem;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--glass-border);
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 16rem;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(1rem);
+      z-index: 995;
+      padding: 0.62rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      background: var(--glass-bg-strong);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- TOP FLOATING LIQUID GLASS NAVBAR -->
+  <div class="topbar-wrap">
+    <header class="topbar liquid-glass">
+      <div class="brand" onclick="switchView('beranda')">
+        <span class="brand-dot"></span>
+        <span>KitabResbob</span>
+        <span class="brand-ver">v5.4.4</span>
+      </div>
+
+      <nav class="desktop-nav" id="desktopNav" aria-label="Navigasi Utama">
+        <div class="desktop-nav-pill" id="desktopNavPill"></div>
+        <button class="nav-btn active" data-view="beranda" onclick="switchView('beranda')">Beranda</button>
+        <button class="nav-btn" data-view="pasal" onclick="switchView('pasal')">Pasal</button>
+        <button class="nav-btn" data-view="galeri" onclick="switchView('galeri')">Galeri</button>
+        <button class="nav-btn" data-view="lab" onclick="switchView('lab')">Lab</button>
+        <button class="nav-btn" data-view="pengaturan" onclick="switchView('pengaturan')">Pengaturan</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-pill" onclick="openSpotlight()" aria-label="Cari">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Cari</span>
+        </button>
+        <button class="btn-icon" onclick="openSheet('readSheet')" aria-label="Tampilan Baca" title="Tampilan Baca (Aa)">
+          <span style="font-weight:700;font-size:0.86rem;">Aa</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="app-main">
+    <!-- ==================== TAB 1: BERANDA ==================== -->
+    <section id="view-beranda" class="view active">
+      <!-- Featured Sabda Hero Card -->
+      <div class="liquid-card hero-card">
+        <div class="hero-meta">
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;" id="heroMetaBadges"></div>
+          <button class="btn-pill" onclick="nextHeroQuote()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            Acak
+          </button>
+        </div>
+        <blockquote class="hero-quote" id="heroQuoteText"></blockquote>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="copyQuoteById(state.heroId)">Salin</button>
+          <button class="btn-pill" onclick="toggleFav(state.heroId)" id="heroFavBtn">Favorit</button>
+          <button class="btn-pill" onclick="openCardModal(state.heroId)">Kartu PNG</button>
+          <button class="btn-pill" onclick="openFocusMode(state.heroId)">Mode Fokus</button>
+          <button class="btn-pill" onclick="shareQuoteById(state.heroId)">Bagikan</button>
+        </div>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <div class="stats-row">
+        <div class="liquid-card stat-box">
+          <div class="stat-num" id="statTotal">54</div>
+          <div class="stat-lbl">Total Pasal</div>
+        </div>
+        <div class="liquid-card stat-box">
+          <div class="stat-num" id="statFav">0</div>
+          <div class="stat-lbl">Favorit Tersimpan</div>
+        </div>
+        <div class="liquid-card stat-box">
+          <div class="stat-num">50</div>
+          <div class="stat-lbl">Total Template</div>
+        </div>
+      </div>
+
+      <!-- Kartu QR Donasi Kreator (Nicegang Tip Jar) -->
+      <div class="liquid-card qr-card" id="creatorQrCard">
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;margin-bottom:0.5rem;">
+            <span class="badge">QRIS · Tip Jar</span>
+            <span class="badge" id="qrCreatorHandle">@nicegang.archive</span>
+          </div>
+          <h3 id="qrCardTitle" style="margin:0 0 0.4rem;font-size:1.05rem;font-weight:700;">Dukung Kreator KitabResbob</h3>
+          <p id="qrCardMsg" style="margin:0 0 0.85rem;font-size:0.84rem;color:var(--text-2);line-height:1.5;">
+            Scan QRIS buat traktir kopi kreator biar arsip Nicegang terus menyala dan bebas iklan!
+          </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="openQrZoom()">Perbesar QR</button>
+            <button class="btn-pill" onclick="downloadDonationQr()">Simpan QR</button>
+          </div>
+        </div>
+        <div class="qr-thumb-box" onclick="openQrZoom()" title="Klik untuk memperbesar QR">
+          <canvas id="donationQrMini" width="200" height="200"></canvas>
+          <img id="donationQrImg" alt="QRIS Kreator" style="display:none;" />
+        </div>
+      </div>
+
+      <!-- 3 Highlighted Pasal Preview -->
+      <div class="section-head" style="margin-top:1.3rem;">
+        <div>
+          <h2 class="section-title" style="font-size:1.15rem;">Pasal Pilihan</h2>
+          <p class="section-sub">Cuplikan arsip populer dari komunitas.</p>
+        </div>
+        <button class="btn-pill" onclick="switchView('pasal')">Lihat Semua Pasal →</button>
+      </div>
+      <div class="quotes-grid" id="berandaHighlights"></div>
+    </section>
+
+    <!-- ==================== TAB 2: PASAL ==================== -->
+    <section id="view-pasal" class="view">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Arsip Pasal & Sabda</h2>
+          <p class="section-sub">54+ pasal otentik komunitas Nicegang. Cari, simpan favorit, atau buat kartu PNG.</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="openSheet('submitSheet')">+ Usulan Pasal</button>
+          <button class="btn-pill" id="viewModeBtn" onclick="togglePasalLayout()">Tampilan: Kartu</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="search-input" id="pasalSearch" placeholder="Cari pasal, kutipan, sumber, atau tag..." oninput="renderPasal()" />
+        </div>
+        <button class="btn-pill" onclick="openFocusMode()">Mode Fokus</button>
+      </div>
+
+      <div class="chip-row" id="tagChips"></div>
+      <div id="pasalContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 3: GALERI (25 WALLPAPERS) ==================== -->
+    <section id="view-galeri" class="view">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Galeri 25 Wallpaper</h2>
+          <p class="section-sub">25 gaya desain wallpaper artistik. Klik desain untuk pratinjau HD & ubah rasio ekspor.</p>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" id="galeriRatioToolbar">
+          <button class="btn-pill" data-ratio="1:1" onclick="setWpRatio('1:1')">1:1</button>
+          <button class="btn-pill" data-ratio="4:5" onclick="setWpRatio('4:5')">4:5</button>
+          <button class="btn-primary" data-ratio="9:16" onclick="setWpRatio('9:16')">9:16</button>
+          <button class="btn-pill" data-ratio="16:9" onclick="setWpRatio('16:9')">16:9</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="lg-dropdown-trigger" id="galeriQuoteTrigger" style="max-width:28rem;flex:1;" onclick="toggleQuotePortal(event, 'galeri')">
+          <span class="lg-trigger-main">
+            <span class="badge" id="galeriQuotePasal">Pasal 1 Ayat 1</span>
+            <span class="lg-trigger-text" id="galeriQuotePreview" style="color:var(--text-2);"></span>
+          </span>
+          <span style="color:var(--text-2);flex-shrink:0;">▾</span>
+        </button>
+        <button class="btn-pill" onclick="randomizeGaleriQuote()">Acak Kutipan</button>
+      </div>
+
+      <div class="galeri-grid" id="galeriGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: LAB ==================== -->
+    <section id="view-lab" class="view">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Lab & Kronik</h2>
+          <p class="section-sub">Studio kartu PNG 25 desain, tes mentalitas, gacha & kamus istilah, serta sejarah.</p>
+        </div>
+      </div>
+
+      <div class="seg-bar liquid-glass">
+        <button class="seg-btn active" data-lab="studio" onclick="switchLabTab('studio')">Studio PNG</button>
+        <button class="seg-btn" data-lab="quiz" onclick="switchLabTab('quiz')">Tes Mentalitas</button>
+        <button class="seg-btn" data-lab="kamus" onclick="switchLabTab('kamus')">Acak & Kamus</button>
+        <button class="seg-btn" data-lab="sejarah" onclick="switchLabTab('sejarah')">Sejarah</button>
+      </div>
+
+      <!-- SUB-TAB 1: STUDIO PNG -->
+      <div id="lab-studio" class="lab-panel active">
+        <div class="studio-grid">
+          <div class="liquid-card studio-preview-box">
+            <canvas id="studioCanvas" width="1080" height="1350"></canvas>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;width:100%;">
+              <button class="btn-primary" onclick="downloadStudioPng()">Unduh HD PNG</button>
+              <button class="btn-pill" onclick="randomizeStudioStyle()">Acak Gaya</button>
+            </div>
+          </div>
+
+          <div class="liquid-card studio-controls">
+            <div class="control-group">
+              <label class="ctrl-label">Pilih Desain Kartu (25 Template)</label>
+              <button type="button" class="lg-dropdown-trigger" id="studioTemplateTrigger" onclick="toggleTemplatePortal(event, 'studio')">
+                <span class="lg-trigger-main">
+                  <span class="lg-swatch" id="studioTplSwatch"></span>
+                  <span class="lg-trigger-text" id="studioTplName" style="font-weight:600;">Editorial Minimal</span>
+                </span>
+                <span style="display:flex;align-items:center;gap:0.35rem;flex-shrink:0;color:var(--text-2);font-size:0.76rem;">
+                  <span id="studioTplIdx" style="font-family:var(--font-mono);">01/25</span>
+                  <span>▾</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="control-group">
+              <label class="ctrl-label">Pilih Kutipan / Pasal</label>
+              <button type="button" class="lg-dropdown-trigger" id="studioQuoteTrigger" onclick="toggleQuotePortal(event, 'studio')">
+                <span class="lg-trigger-main">
+                  <span class="badge" id="studioQuotePasal">Pasal 1 Ayat 1</span>
+                  <span class="lg-trigger-text" id="studioQuotePreview" style="color:var(--text-2);"></span>
+                </span>
+                <span style="color:var(--text-2);flex-shrink:0;">▾</span>
+              </button>
+            </div>
+
+            <div class="control-group">
+              <label class="ctrl-label">Teks Kustom (Opsional)</label>
+              <textarea class="form-textarea" id="studioCustomText" style="min-height:3.8rem;" placeholder="Kosongkan untuk memakai teks pasal terpilih..." oninput="state.studioCustomText=this.value;renderStudioCanvas()"></textarea>
+            </div>
+
+            <div class="control-group">
+              <label class="ctrl-label">Rasio Ekspor</label>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" id="studioRatioBtns">
+                <button class="btn-pill" data-sratio="1:1" onclick="setStudioRatio('1:1')">1:1</button>
+                <button class="btn-primary" data-sratio="4:5" onclick="setStudioRatio('4:5')">4:5</button>
+                <button class="btn-pill" data-sratio="9:16" onclick="setStudioRatio('9:16')">9:16</button>
+                <button class="btn-pill" data-sratio="16:9" onclick="setStudioRatio('16:9')">16:9</button>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.65rem;">
+              <div class="control-group">
+                <label class="ctrl-label">Perataan Teks</label>
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" id="studioAlignBtns">
+                  <button class="btn-pill" data-salign="left" onclick="setStudioAlign('left')">Kiri</button>
+                  <button class="btn-primary" data-salign="center" onclick="setStudioAlign('center')">Tengah</button>
+                  <button class="btn-pill" data-salign="right" onclick="setStudioAlign('right')">Kanan</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label class="ctrl-label">Ukuran Teks</label>
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" id="studioSizeBtns">
+                  <button class="btn-pill" data-ssize="sm" onclick="setStudioSize('sm')">Kecil</button>
+                  <button class="btn-primary" data-ssize="md" onclick="setStudioSize('md')">Sedang</button>
+                  <button class="btn-pill" data-ssize="lg" onclick="setStudioSize('lg')">Besar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: TES MENTALITAS -->
+      <div id="lab-quiz" class="lab-panel">
+        <div class="liquid-card" style="padding:1.45rem;" id="quizContainer"></div>
+      </div>
+
+      <!-- SUB-TAB 3: ACAK & KAMUS -->
+      <div id="lab-kamus" class="lab-panel">
+        <div class="liquid-card" style="padding:1.35rem;margin-bottom:1.1rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.65rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+            <span class="badge">Gacha Sabda</span>
+            <div style="display:flex;gap:0.45rem;">
+              <button class="btn-pill" onclick="copyQuoteById(state.gachaId)">Salin</button>
+              <button class="btn-pill" onclick="openCardModal(state.gachaId)">Kartu PNG</button>
+              <button class="btn-primary" onclick="rollRandomLab()">Putar Gacha</button>
+            </div>
+          </div>
+          <blockquote id="labRandomText" style="font-family:var(--font-serif);font-size:1.32rem;line-height:1.45;margin:0 0 0.5rem;"></blockquote>
+          <div id="labRandomMeta" style="font-size:0.8rem;color:var(--text-2);font-family:var(--font-mono);"></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="kamusSearch" placeholder="Cari istilah di Kamus Nicegang (18 entri)..." oninput="renderKamusList()" />
+          </div>
+        </div>
+        <div class="quotes-grid" id="glossaryGrid"></div>
+      </div>
+
+      <!-- SUB-TAB 4: SEJARAH -->
+      <div id="lab-sejarah" class="lab-panel">
+        <h3 style="margin:0 0 0.85rem;font-size:1.05rem;">Kronik Garis Waktu Komunitas</h3>
+        <div class="timeline" id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PENGATURAN ==================== -->
+    <section id="view-pengaturan" class="view">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Pengaturan</h2>
+          <p class="section-sub">Atur tema, skala huruf global, mode aman, serta cadangan data lokal JSON.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="liquid-card settings-card">
+          <h3 style="margin:0;font-size:0.98rem;">Tampilan & Ukuran Huruf</h3>
+          <div class="settings-row">
+            <span style="font-size:0.85rem;color:var(--text-2);">Tema</span>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" id="themeBtnsSettings">
+              <button class="btn-pill" data-th="dark" onclick="setTheme('dark')">Gelap</button>
+              <button class="btn-pill" data-th="light" onclick="setTheme('light')">Terang</button>
+              <button class="btn-pill" data-th="paper" onclick="setTheme('paper')">Kertas Hangat</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span style="font-size:0.85rem;color:var(--text-2);">Ukuran Huruf Global</span>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" id="fontBtnsSettings">
+              <button class="btn-pill" data-fn="sm" onclick="setFontSize('sm')">Kecil</button>
+              <button class="btn-pill" data-fn="md" onclick="setFontSize('md')">Sedang</button>
+              <button class="btn-pill" data-fn="lg" onclick="setFontSize('lg')">Besar</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span style="font-size:0.85rem;color:var(--text-2);">Mode Aman (Sensor 18+)</span>
+            <button class="btn-pill" id="safeModeBtnSettings" onclick="toggleSafeMode()">Nonaktif</button>
+          </div>
+        </div>
+
+        <div class="liquid-card settings-card">
+          <h3 style="margin:0;font-size:0.98rem;">Cadangan Data (Ekspor & Impor JSON)</h3>
+          <p style="margin:0;font-size:0.82rem;color:var(--text-2);line-height:1.55;">
+            <strong>Ekspor JSON</strong> mencadangkan seluruh data lokal (favorit, pasal buatan/editan CMS, foto & teks QR Donasi). <strong>Impor JSON</strong> memulihkan data saat pindah HP/browser atau sebelum migrasi ke Supabase.
+          </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="exportLocalJson()">Ekspor JSON</button>
+            <label class="btn-pill" style="cursor:pointer;">
+              Impor JSON
+              <input type="file" accept="application/json" style="display:none;" onchange="importLocalJson(event)" />
+            </label>
+            <button class="btn-pill btn-danger" onclick="openSheet('resetConfirmSheet')">Reset Default</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden Admin CMS Footer Entry -->
+      <footer class="app-footer">
+        <span class="secret-trigger" onclick="handleSecretTap()">KitabResbob · Arsip Independen v5.4.4</span>
+        <button class="secret-lock" onclick="openAdminGate()" title="Admin CMS" aria-label="Admin CMS">🔒</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- MOBILE FLOATING BOTTOM BAR -->
+  <div class="mobile-bar-wrap">
+    <nav class="mobile-bar liquid-glass" id="mobileBar" aria-label="Navigasi Mobile">
+      <div class="mobile-pill" id="mobilePill"></div>
+      <button class="mob-btn active" data-view="beranda" onclick="switchView('beranda')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button class="mob-btn" data-view="pasal" onclick="switchView('pasal')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Pasal</span>
+      </button>
+      <button class="mob-btn" data-view="galeri" onclick="switchView('galeri')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Galeri</span>
+      </button>
+      <button class="mob-btn" data-view="lab" onclick="switchView('lab')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M6.864 18.364 10 9h4l3.136 9.364A2 2 0 0 1 15.24 21H8.76a2 2 0 0 1-1.896-2.636Z"/></svg>
+        <span>Lab</span>
+      </button>
+      <button class="mob-btn" data-view="pengaturan" onclick="switchView('pengaturan')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Atur</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- FIXED LIQUID GLASS PORTAL DROPDOWNS -->
+  <div id="templatePortal" class="portal-menu"></div>
+  <div id="quotePortal" class="portal-menu"></div>
+
+  <!-- ==================== MODAL: TAMPILAN BACA (Aa) ==================== -->
+  <div class="overlay bottom" id="readSheet" onclick="if(event.target===this)closeSheet('readSheet')">
+    <div class="sheet liquid-glass">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Tampilan Baca</h3>
+        <button class="btn-icon" onclick="closeSheet('readSheet')">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div>
+          <label class="ctrl-label">Tema Warna</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;" id="themeBtnsSheet">
+            <button class="btn-pill" data-th="dark" onclick="setTheme('dark')">Gelap</button>
+            <button class="btn-pill" data-th="light" onclick="setTheme('light')">Terang</button>
+            <button class="btn-pill" data-th="paper" onclick="setTheme('paper')">Kertas Hangat</button>
+          </div>
+        </div>
+        <div>
+          <label class="ctrl-label">Ukuran Huruf Global</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;" id="fontBtnsSheet">
+            <button class="btn-pill" data-fn="sm" onclick="setFontSize('sm')">Kecil</button>
+            <button class="btn-pill" data-fn="md" onclick="setFontSize('md')">Sedang</button>
+            <button class="btn-pill" data-fn="lg" onclick="setFontSize('lg')">Besar</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <span style="font-size:0.88rem;">Mode Aman (Sensor 18+)</span>
+          <button class="btn-pill" id="safeModeBtnSheet" onclick="toggleSafeMode()">Nonaktif</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: WALLPAPER PREVIEW & 4-RATIO EXPORT ==================== -->
+  <div class="overlay" id="wpSheet" onclick="if(event.target===this)closeSheet('wpSheet')">
+    <div class="sheet liquid-glass" style="max-width:33rem;">
+      <div class="sheet-head">
+        <div>
+          <h3 class="sheet-title" id="wpSheetTitle">Obsidian Glass</h3>
+          <div style="font-size:0.78rem;color:var(--text-2);font-family:var(--font-mono);" id="wpSheetDims">1080×1920 PNG</div>
+        </div>
+        <button class="btn-icon" onclick="closeSheet('wpSheet')">✕</button>
+      </div>
+
+      <div style="display:flex;justify-content:center;margin-bottom:0.9rem;">
+        <canvas id="wpCanvas" style="max-width:100%;max-height:44vh;width:auto;height:auto;border-radius:0.9rem;border:1px solid var(--glass-border);box-shadow:0 16px 40px rgba(0,0,0,0.45);"></canvas>
+      </div>
+
+      <div style="margin-bottom:0.8rem;">
+        <label class="ctrl-label">Pilih Kutipan</label>
+        <button type="button" class="lg-dropdown-trigger" onclick="toggleQuotePortal(event, 'wpSheet')">
+          <span class="lg-trigger-main">
+            <span class="badge" id="wpQuotePasal">Pasal 1 Ayat 1</span>
+            <span class="lg-trigger-text" id="wpQuotePreview" style="color:var(--text-2);"></span>
+          </span>
+          <span style="color:var(--text-2);flex-shrink:0;">▾</span>
+        </button>
+      </div>
+
+      <div style="margin-bottom:0.95rem;">
+        <label class="ctrl-label">Rasio Ekspor</label>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.4rem;" id="wpSheetRatioBtns">
+          <button type="button" class="btn-pill" data-wpratio="1:1" onclick="setWpRatio('1:1')">1:1</button>
+          <button type="button" class="btn-pill" data-wpratio="4:5" onclick="setWpRatio('4:5')">4:5</button>
+          <button type="button" class="btn-primary" data-wpratio="9:16" onclick="setWpRatio('9:16')">9:16</button>
+          <button type="button" class="btn-pill" data-wpratio="16:9" onclick="setWpRatio('16:9')">16:9</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;" onclick="downloadWpPng()">Unduh PNG HD</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUICK CARD STUDIO ==================== -->
+  <div class="overlay" id="cardSheet" onclick="if(event.target===this)closeSheet('cardSheet')">
+    <div class="sheet liquid-glass" style="max-width:32rem;">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Studio Kartu Cepat</h3>
+        <button class="btn-icon" onclick="closeSheet('cardSheet')">✕</button>
+      </div>
+      <div style="display:flex;justify-content:center;margin-bottom:0.85rem;">
+        <canvas id="quickCardCanvas" style="max-width:100%;max-height:40vh;width:auto;height:auto;border-radius:0.9rem;border:1px solid var(--glass-border);"></canvas>
+      </div>
+      <div style="margin-bottom:0.7rem;">
+        <label class="ctrl-label">Pilih Kutipan</label>
+        <button type="button" class="lg-dropdown-trigger" onclick="toggleQuotePortal(event, 'modal')">
+          <span class="lg-trigger-main">
+            <span class="badge" id="modalQuotePasal">Pasal 1 Ayat 1</span>
+            <span class="lg-trigger-text" id="modalQuotePreview" style="color:var(--text-2);"></span>
+          </span>
+          <span style="color:var(--text-2);flex-shrink:0;">▾</span>
+        </button>
+      </div>
+      <div style="margin-bottom:0.85rem;">
+        <label class="ctrl-label">Desain Kartu (25 Template)</label>
+        <button type="button" class="lg-dropdown-trigger" onclick="toggleTemplatePortal(event, 'modal')">
+          <span class="lg-trigger-main">
+            <span class="lg-swatch" id="modalTplSwatch"></span>
+            <span class="lg-trigger-text" id="modalTplName" style="font-weight:600;">Editorial Minimal</span>
+          </span>
+          <span style="display:flex;align-items:center;gap:0.35rem;color:var(--text-2);font-size:0.76rem;flex-shrink:0;">
+            <span id="modalTplIdx" style="font-family:var(--font-mono);">01/25</span>
+            <span>▾</span>
+          </span>
+        </button>
+      </div>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="btn-primary" style="flex:1;" onclick="downloadQuickCard()">Unduh PNG</button>
+        <button class="btn-pill" onclick="closeSheet('cardSheet');switchView('lab');switchLabTab('studio')">Buka Studio Penuh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QR ZOOM ==================== -->
+  <div class="overlay" id="qrZoomSheet" onclick="if(event.target===this)closeSheet('qrZoomSheet')">
+    <div class="sheet liquid-glass" style="max-width:24rem;text-align:center;">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="qrZoomTitle">Dukung Kreator · QRIS</h3>
+        <button class="btn-icon" onclick="closeSheet('qrZoomSheet')">✕</button>
+      </div>
+      <div style="background:#ffffff;padding:1.1rem;border-radius:1.2rem;display:inline-flex;align-items:center;justify-content:center;margin-bottom:0.85rem;box-shadow:0 12px 32px rgba(0,0,0,0.3);">
+        <canvas id="qrZoomCanvas" width="260" height="260" style="width:15rem;height:15rem;display:block;"></canvas>
+        <img id="qrZoomImg" alt="QRIS Zoom" style="width:15rem;height:15rem;object-fit:contain;display:none;" />
+      </div>
+      <p id="qrZoomMsg" style="font-size:0.84rem;color:var(--text-2);margin:0 0 0.9rem;line-height:1.45;"></p>
+      <button class="btn-primary" style="width:100%;" onclick="downloadDonationQr()">Simpan Gambar QR (PNG)</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: USULAN PASAL ==================== -->
+  <div class="overlay" id="submitSheet" onclick="if(event.target===this)closeSheet('submitSheet')">
+    <div class="sheet liquid-glass" style="max-width:30rem;">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Usulan Pasal Baru</h3>
+        <button class="btn-icon" onclick="closeSheet('submitSheet')">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <input class="form-input" id="subPasal" placeholder="Label Pasal (cth: Pasal 55 Ayat 1)" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+          <input class="form-input" id="subSource" placeholder="Sumber (cth: TikTok)" value="Komunitas" />
+          <input class="form-input" id="subTag" placeholder="Tag (cth: Mentalitas)" value="Mentalitas" />
+        </div>
+        <textarea class="form-textarea" id="subText" placeholder="Tulis teks sabda di sini..."></textarea>
+        <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;">
+          <input type="checkbox" id="subNsfw" /> Tandai sebagai konten 18+ (Mode Aman)
+        </label>
+        <button class="btn-primary" onclick="submitNewQuote()">Simpan ke Arsip Lokal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI RESET ==================== -->
+  <div class="overlay" id="resetConfirmSheet" onclick="if(event.target===this)closeSheet('resetConfirmSheet')">
+    <div class="sheet liquid-glass" style="max-width:24rem;text-align:center;">
+      <h3 class="sheet-title" style="margin-bottom:0.5rem;">Reset Semua Data Lokal?</h3>
+      <p style="font-size:0.84rem;color:var(--text-2);margin:0 0 1.1rem;line-height:1.5;">
+        Semua favorit, pasal tambahan, dan pengaturan QR kustom akan dikembalikan ke bawaan awal v5.4.4.
+      </p>
+      <div style="display:flex;gap:0.5rem;justify-content:center;">
+        <button class="btn-pill" onclick="closeSheet('resetConfirmSheet')">Batal</button>
+        <button class="btn-pill btn-danger" onclick="confirmResetLocalData()">Ya, Reset Default</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN CMS ==================== -->
+  <div class="overlay" id="adminSheet" onclick="if(event.target===this)closeSheet('adminSheet')">
+    <div class="sheet liquid-glass" style="max-width:42rem;">
+      <div class="sheet-head">
+        <h3 class="sheet-title">Admin CMS · KitabResbob v5.4.4</h3>
+        <div style="display:flex;gap:0.4rem;">
+          <button class="btn-pill btn-danger" id="adminLogoutBtn" style="display:none;" onclick="adminLogout()">Keluar</button>
+          <button class="btn-icon" onclick="closeSheet('adminSheet')">✕</button>
+        </div>
+      </div>
+
+      <!-- Login Gate -->
+      <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:0.75rem;">
+        <input class="form-input" id="adminEmail" type="email" placeholder="Email Admin" value="admin@kitabresbob.id" />
+        <input class="form-input" id="adminPass" type="password" placeholder="PIN / Password" />
+        <button class="btn-primary" onclick="adminLogin()">Masuk Dashboard CMS</button>
+        <div style="font-size:0.74rem;color:var(--text-3);text-align:center;">
+          Akses default: <code>admin@kitabresbob.id</code> / <code>resbob2026</code>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="adminDashBox" style="display:none;">
+        <div style="display:flex;gap:0.4rem;margin-bottom:0.9rem;flex-wrap:wrap;">
+          <button class="btn-primary" data-admtab="quotes" onclick="switchAdminTab('quotes')">Kelola Pasal (CRUD)</button>
+          <button class="btn-pill" data-admtab="qr" onclick="switchAdminTab('qr')">QR Donasi & Profil</button>
+          <button class="btn-pill" data-admtab="supabase" onclick="switchAdminTab('supabase')">Supabase & Schema</button>
+        </div>
+
+        <!-- Tab 1: CRUD Pasal -->
+        <div id="adm-quotes">
+          <div style="display:flex;gap:0.5rem;margin-bottom:0.65rem;flex-wrap:wrap;">
+            <input class="form-input" id="admSearch" placeholder="Cari pasal untuk edit/hapus..." style="flex:1;" oninput="renderAdminQuotes()" />
+            <button class="btn-primary" onclick="openAdminQuoteForm()">+ Tambah Pasal</button>
+          </div>
+          <div id="admQuoteForm" style="display:none;padding:0.85rem;border-radius:0.85rem;border:1px solid var(--glass-border);margin-bottom:0.75rem;background:var(--glass-card);">
+            <input type="hidden" id="admEditId" />
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.45rem;margin-bottom:0.5rem;">
+              <input class="form-input" id="admPasal" placeholder="Pasal / Label" />
+              <input class="form-input" id="admSource" placeholder="Sumber" />
+              <input class="form-input" id="admTag" placeholder="Tag" />
+            </div>
+            <textarea class="form-textarea" id="admText" placeholder="Isi kutipan..." style="margin-bottom:0.5rem;"></textarea>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:0.4rem;"><input type="checkbox" id="admNsfw" /> 18+</label>
+              <div style="display:flex;gap:0.4rem;">
+                <button class="btn-pill" onclick="document.getElementById('admQuoteForm').style.display='none'">Batal</button>
+                <button class="btn-primary" onclick="saveAdminQuote()">Simpan Pasal</button>
+              </div>
+            </div>
+          </div>
+          <div id="admQuoteList" style="max-height:19rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.45rem;"></div>
+        </div>
+
+        <!-- Tab 2: QR Donasi & Profil -->
+        <div id="adm-qr" style="display:none;flex-direction:column;gap:0.75rem;">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;">
+            <input type="checkbox" id="admQrVisible" checked /> Tampilkan Kartu QR Donasi di Beranda
+          </label>
+          <div>
+            <label class="ctrl-label">Handle Kreator</label>
+            <input class="form-input" id="admQrHandle" />
+          </div>
+          <div>
+            <label class="ctrl-label">Judul Kartu Donasi</label>
+            <input class="form-input" id="admQrTitle" />
+          </div>
+          <div>
+            <label class="ctrl-label">Pesan / Kata-kata Donasi</label>
+            <textarea class="form-textarea" id="admQrMsg"></textarea>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <label class="btn-pill" style="cursor:pointer;">
+              Unggah Gambar QRIS
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadCompressedQr(event)" />
+            </label>
+            <button class="btn-pill btn-danger" onclick="resetQrImage()">Reset QR</button>
+            <button class="btn-primary" onclick="saveSiteSettings()">Simpan Pengaturan QR</button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Supabase & Next.js Schema -->
+        <div id="adm-supabase" style="display:none;flex-direction:column;gap:0.75rem;">
+          <div class="code-block" id="supabaseSqlBlock"></div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="copySupabaseSql()">Salin SQL Schema</button>
+            <button class="btn-pill" onclick="exportLocalJson()">Unduh CMS JSON (Seed)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SPOTLIGHT SEARCH ==================== -->
+  <div class="overlay" id="spotlightOverlay" onclick="if(event.target===this)closeSpotlight()">
+    <div class="spotlight-box liquid-glass">
+      <input type="text" class="spotlight-input" id="spotlightInput" placeholder="Cari pasal, kutipan, atau tag... (ESC untuk tutup)" oninput="renderSpotlight()" />
+      <div class="spotlight-results" id="spotlightResults"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN: MODE FOKUS ==================== -->
+  <div id="focusOverlay">
+    <div class="focus-top">
+      <span class="badge liquid-glass">Mode Fokus · Gulir Vertikal</span>
+      <button class="btn-pill liquid-glass" onclick="closeFocusMode()">Tutup ✕</button>
+    </div>
+    <div class="focus-scroller" id="focusScroller"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="liquid-glass"></div>
+
+  <script>
+    /* ==========================================================================
+       1. COMPLETE DATABASE: 54 SABDA, 18 GLOSSARY, 5 TIMELINE ERAS, 30 QUIZ
+       ========================================================================== */
+    const BASE_QUOTES = [
+      { id: 1, pasal: "Pasal 1 Ayat 1", source: "ResbobPedia", tags: ["Mentalitas", "Realita"], text: "Udahlah, Tuhan cuman nyuruh kita jadi peserta, kenapa jadi banyak banget yang ngerasa jadi juri?", nsfw: false },
+      { id: 2, pasal: "Pasal 1 Ayat 2", source: "ResbobPedia", tags: ["Relasi"], text: "Aku bukan tempatmu pulang di saat kamu udah dipakai cowok lain.", nsfw: false },
+      { id: 3, pasal: "Pasal 1 Ayat 3", source: "ResbobPedia", tags: ["Realita"], text: "Namanya juga hidup, kadang di atas kadang di bawah, kalau udah capek di atas ya tinggal pindah ke bawah.", nsfw: false },
+      { id: 4, pasal: "Pasal 1 Ayat 4", source: "ResbobPedia", tags: ["Mentalitas"], text: "Jangan terlalu terang, cukup ada dan tak kunjung padam.", nsfw: false },
+      { id: 5, pasal: "Pasal 2 Ayat 1", source: "ResbobPedia", tags: ["Relasi", "Realita"], text: "Kita di sini sibuk memperbaiki diri, sementara dia sibuk nyoba sana-sini.", nsfw: false },
+      { id: 6, pasal: "Pasal 2 Ayat 2", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Sabar itu indah. Orang sabar kuburannya pakai AC.", nsfw: false },
+      { id: 7, pasal: "Pasal 2 Ayat 3", source: "ResbobPedia", tags: ["Mentalitas", "Karier"], text: "Bukan pendidikan yang gw ikutin, tapi pendidikan yang ikutin gw.", nsfw: false },
+      { id: 8, pasal: "Pasal 2 Ayat 4", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Jadilah perangkul di sela-sela pemukul.", nsfw: false },
+      { id: 9, pasal: "Pasal 3 Ayat 1", source: "ResbobPedia", tags: ["Realita"], text: "Dunia ini bukan tempat untuk tinggal, tetapi dunia ini tempat untuk kita meninggal.", nsfw: false },
+      { id: 10, pasal: "Pasal 3 Ayat 2", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Inget, yang tau pasti tau, yang ngga tau jangan sampe tau.", nsfw: false },
+      { id: 11, pasal: "Pasal 3 Ayat 3", source: "ResbobPedia", tags: ["Realita"], text: "Berdiri di bumi yang sama dengan takdir yang berbeda.", nsfw: false },
+      { id: 12, pasal: "Pasal 3 Ayat 4", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Nakal jangan diumbar, nanti diketawain sama yang udah insap.", nsfw: false },
+      { id: 13, pasal: "Pasal 4 Ayat 1", source: "ResbobPedia", tags: ["Mentalitas"], text: "Etika hidup adalah: jangan urusin yang bukan urusan kita.", nsfw: false },
+      { id: 14, pasal: "Pasal 4 Ayat 2", source: "ResbobPedia", tags: ["Mentalitas"], text: "Belajar mendengar sunyi sebagai kawan, belajar menembus sepi tanpa kehilangan arah.", nsfw: false },
+      { id: 15, pasal: "Pasal 4 Ayat 3", source: "ResbobPedia", tags: ["Mentalitas", "Karier"], text: "Ketika orang mencacimu, jangan balas mereka, diam dan buktikan, bahwa mereka hanya pandai bicara.", nsfw: false },
+      { id: 16, pasal: "Pasal 4 Ayat 4", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Cara paling umum mematikan lampu adalah dengan mematikan saklar atau tombolnya.", nsfw: false },
+      { id: 17, pasal: "Pasal 5 Ayat 1", source: "ResbobPedia", tags: ["Relasi"], text: "Gapapa asing, yang penting kan udah gaya miring.", nsfw: false },
+      { id: 18, pasal: "Pasal 5 Ayat 2", source: "ResbobPedia", tags: ["Realita"], text: "Gapapa kurang tidur, asal jangan sampai lupa kurang bersyukur.", nsfw: false },
+      { id: 19, pasal: "Pasal 5 Ayat 3", source: "ResbobPedia", tags: ["Mentalitas"], text: "Jika kalian anggap keren itu yang merokok, mabuk-mabukkan, suka kabur saat sekolah dan yang suka ngomong kasar. Maaf, kami lebih suka dipanggil culun.", nsfw: false },
+      { id: 20, pasal: "Pasal 5 Ayat 4", source: "ResbobPedia", tags: ["Karier", "Mentalitas"], text: "Jangan pernah berusaha menjadi seseorang yang diinginkan semua orang, namun jadilah seseorang yang dibutuhkan semua orang.", nsfw: false },
+      { id: 21, pasal: "Pasal 6 Ayat 1", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Jangan banyak gaya dah lu. Aib lu tuh masih tersimpan rapih di galeri tersembunyi gw.", nsfw: false },
+      { id: 22, pasal: "Pasal 6 Ayat 2", source: "ResbobPedia", tags: ["Mentalitas"], text: "Lebih mudah untuk melawan ribuan orang bersenjata lengkap dibandingkan melawan kesombongan diri sendiri.", nsfw: false },
+      { id: 23, pasal: "Pasal 6 Ayat 3", source: "ResbobPedia", tags: ["Karier"], text: "Jangan bangun saat matahari bersinar, bangunlah lebih awal dan biarkan matahari melihatmu bersinar.", nsfw: false },
+      { id: 24, pasal: "Pasal 6 Ayat 4", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Semakin sering pentil lu diisep, semakin hitam.", nsfw: true },
+      { id: 25, pasal: "Pasal 7 Ayat 1", source: "ResbobPedia", tags: ["Realita"], text: "Banyak orang yang pandai mencari kekurangan orang lain, tetapi bodoh dalam mencari kekurangan diri sendiri.", nsfw: false },
+      { id: 26, pasal: "Pasal 7 Ayat 2", source: "ResbobPedia", tags: ["Keuangan", "Karier"], text: "Malas basa-basi, target kita cari uang bukan cari muka.", nsfw: false },
+      { id: 27, pasal: "Pasal 7 Ayat 3", source: "ResbobPedia", tags: ["Relasi", "Realita"], text: "Pengkhianatan tak selalu datang dari mereka yang kita benci, tapi sering kali dari mereka yang kita percayai.", nsfw: false },
+      { id: 28, pasal: "Pasal 7 Ayat 4", source: "ResbobPedia", tags: ["Relasi"], text: "Lantas, jika tujuanmu bukan aku, kenapa waktu itu buka baju?", nsfw: true },
+      { id: 29, pasal: "Pasal 8 Ayat 1", source: "ResbobPedia", tags: ["Relasi"], text: "Belajar dari jule, yang berkerudung belum tentu cukup satu burung.", nsfw: true },
+      { id: 30, pasal: "Pasal 8 Ayat 2", source: "ResbobPedia", tags: ["Realita"], text: "Hidup itu perjalanan bukan perlombaan.", nsfw: false },
+      { id: 31, pasal: "Pasal 8 Ayat 3", source: "ResbobPedia", tags: ["Mentalitas"], text: "Putih terlalu suci, hitam terlalu berandal, cari aman ya abu-abu.", nsfw: false },
+      { id: 32, pasal: "Pasal 8 Ayat 4", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Apapun persoalan hidup kalian, jangan sampai gagal paham, apalagi pahamnya gagal.", nsfw: false },
+      { id: 33, pasal: "Pasal 9 Ayat 1", source: "ResbobPedia", tags: ["Mentalitas"], text: "Tidak suka? Tidak masalah! Saya hidup bukan membuat anda terkesan!", nsfw: false },
+      { id: 34, pasal: "Pasal 9 Ayat 2", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Karna santri tak kenal yang namanya pacar, cukuplah kopi sebagai teman belajar.", nsfw: false },
+      { id: 35, pasal: "Pasal 9 Ayat 3", source: "ResbobPedia", tags: ["Relasi"], text: "Kita mah nunggu aja terus, istilah katanya waiting.", nsfw: false },
+      { id: 36, pasal: "Pasal 9 Ayat 4", source: "ResbobPedia", tags: ["Mentalitas"], text: "Hidup dengan karaktermu sendiri, jangan rubah dirimu hanya untuk disukai.", nsfw: false },
+      { id: 37, pasal: "Pasal 10 Ayat 1", source: "ResbobPedia", tags: ["Realita", "Karier"], text: "Silahkan saja kalian menjadi orang yang berhasil, tapi jangan ngga berhasil jadi orang.", nsfw: false },
+      { id: 38, pasal: "Pasal 10 Ayat 2", source: "ResbobPedia", tags: ["Keuangan", "Relasi"], text: "Mendung belum tentu hujan, ganteng belum tentu kasih jajan.", nsfw: false },
+      { id: 39, pasal: "Pasal 10 Ayat 3", source: "ResbobPedia", tags: ["Tongkrongan"], text: "Yang jelek diomongin, yang ganteng di spong in.", nsfw: true },
+      { id: 40, pasal: "Live Clip #1", source: "Live", tags: ["Mentalitas"], text: "Indonesia hanya suka dengan kontroversi, maka itu Resbob akan buat kontroversi.", nsfw: false },
+      { id: 41, pasal: "Live Clip #2", source: "Live", tags: ["Mentalitas"], text: "Gua gak peduli ini kasus.", nsfw: false },
+      { id: 42, pasal: "Sabda #1", source: "TikTok", tags: ["Tongkrongan"], text: "Benar kata Resbob, karena kebenaran hanya milik Resbob yang maha agung.", nsfw: false },
+      { id: 43, pasal: "Sabda #2", source: "TikTok", tags: ["Tongkrongan"], text: "Resbob bersabda, semesta menggelar karpet merahnya.", nsfw: false },
+      { id: 44, pasal: "Sabda #3", source: "TikTok", tags: ["Tongkrongan"], text: "Tiada tuan selain Resbob.", nsfw: false },
+      { id: 45, pasal: "Ilmu #1", source: "TikTok", tags: ["Realita"], text: "Biar mandi 7x sehari, kita tetap busuk di cerita orang lain.", nsfw: false },
+      { id: 46, pasal: "Ilmu #2", source: "TikTok", tags: ["Mentalitas"], text: "Sembunyikan emosimu dalam diam, perlihatkan sabarmu dengan senyuman.", nsfw: false },
+      { id: 47, pasal: "Ilmu #3", source: "TikTok", tags: ["Mentalitas"], text: "Kalau ada yang kasi percikan, kita ledakin sekalian.", nsfw: false },
+      { id: 48, pasal: "Ilmu #4", source: "TikTok", tags: ["Realita"], text: "Jangan nakal, nanti menyesal.", nsfw: false },
+      { id: 49, pasal: "Ilmu #5", source: "TikTok", tags: ["Karier"], text: "Tetap fokus, jangan terganggu omongan orang.", nsfw: false },
+      { id: 50, pasal: "Sabda #4", source: "TikTok", tags: ["Mentalitas"], text: "Setiap orang ada eranya, tapi setiap era ada Resbob.", nsfw: false },
+      { id: 51, pasal: "Ilmu #6", source: "Podcast", tags: ["Relasi"], text: "Kamu harus nemenin aku dari nol.", nsfw: false },
+      { id: 52, pasal: "Sabda #5", source: "X", tags: ["Mentalitas"], text: "Resbob mode: santai tapi tetap ngetop.", nsfw: false },
+      { id: 53, pasal: "Sabda #6", source: "TikTok", tags: ["Karier"], text: "Ga ada istilah redup atau padam Resbob.", nsfw: false },
+      { id: 54, pasal: "Sabda #7", source: "TikTok", tags: ["Karier", "Mentalitas"], text: "Resbob terus menyala, terus berkarya.", nsfw: false }
+    ];
+
+    const GLOSSARY = [
+      { term: "Nicegang", cat: "Komunitas", def: "Sebutan untuk komunitas inti dan pengikut setia siaran langsung Resbob & Bigmo." },
+      { term: "Resbob Mentality", cat: "Filosofi", def: "Pola pikir cuek, percaya diri tinggi, fokus cari uang bukan cari muka, dan kebal opini publik." },
+      { term: "Pasal", cat: "Arsip", def: "Format penomoran kutipan ikonik yang disusun komunitas layaknya kitab hukum kehidupan." },
+      { term: "Abu-abu", cat: "Filosofi", def: "Posisi realistis dalam Pasal 8 Ayat 3: tidak terlalu suci, tidak terlalu berandal, cari aman." },
+      { term: "Gaya Miring", cat: "Slang", def: "Istilah populer dari Pasal 5 Ayat 1 yang sering dipakai sebagai candaan di media sosial." },
+      { term: "Waiting", cat: "Relasi", def: "Sikap menunggu momentum dengan santai sesuai Pasal 9 Ayat 3." },
+      { term: "Percikan", cat: "Mentalitas", def: "Provokasi kecil yang menurut Ilmu #3 dibalas dengan eskalasi total." },
+      { term: "Terus Menyala", cat: "Slogan", def: "Semboyan penutup khas yang melambangkan eksistensi tanpa pernah padam." },
+      { term: "Cari Uang Bukan Cari Muka", cat: "Keuangan", def: "Prinsip kerja keras Pasal 7 Ayat 2 tanpa drama validasi sosial." },
+      { term: "Peserta Bukan Juri", cat: "Filosofi", def: "Pengingat Pasal 1 Ayat 1 agar tidak sibuk menghakimi hidup orang lain." },
+      { term: "Kuburan Ber-AC", cat: "Humor", def: "Hiperbola pahala bagi orang yang ekstra sabar menurut Pasal 2 Ayat 2." },
+      { term: "Perangkul", cat: "Sosial", def: "Figur penengah yang merangkul di tengah lingkungan yang saling menjatuhkan." },
+      { term: "Galeri Tersembunyi", cat: "Tongkrongan", def: "Arsip rahasia aib teman lama yang siap dibuka jika mulai banyak gaya." },
+      { term: "Gagal Paham", cat: "Humor", def: "Permainan kata Pasal 8 Ayat 4 tentang salah menangkap maksud pembicaraan." },
+      { term: "Berhasil Jadi Orang", cat: "Etika", def: "Pesan Pasal 10 Ayat 1 bahwa adab dan kemanusiaan lebih tinggi dari sekadar materi." },
+      { term: "Nemenin Dari Nol", cat: "Relasi", def: "Ujian kesetiaan klasik di Ilmu #6 saat merintis dari bawah." },
+      { term: "Karpet Merah Semesta", cat: "Slogan", def: "Metafora Sabda #2 ketika segala urusan terasa mengalir mulus." },
+      { term: "Mode Santai Ngetop", cat: "Mentalitas", def: "Gaya kerja tenang tanpa panik namun tetap menghasilkan dampak besar." }
+    ];
+
+    const TIMELINE = [
+      { era: "2024", title: "Era Awal Nicegang", desc: "Lahirnya komunitas Nicegang lewat siaran langsung spontan, obrolan larut malam, dan gaya humor absurd yang membangun basis penggemar loyal." },
+      { era: "2024–2025", title: "Puncak Resbob Mentality", desc: "Potongan kalimat bijak-satir Resbob menyebar luas di TikTok & Reels, melahirkan kompilasi 'Pasal-Pasal' yang dikutip ribuan kreator." },
+      { era: "Agustus 2025", title: "Dinamika Bareskrim", desc: "Beberapa pernyataan kontroversial di siaran langsung memicu laporan publik dan pemeriksaan klarifikasi yang menyita perhatian nasional." },
+      { era: "Desember 2025", title: "Kasus UWKS & Polda Jabar", desc: "Eskalasi polemik kampus UWKS dan proses hukum lanjutan di Polda Jawa Barat menjadi titik balik pemberitaan media arus utama." },
+      { era: "Maret–April 2026", title: "Mediasi & Vonis PN Bandung", desc: "Rangkaian sidang, upaya mediasi, hingga putusan akhir di Pengadilan Negeri Bandung menandai babak penutup fase hukum dan awal arsip sejarah." }
+    ];
+
+    const QUIZ_BANK = [
+      { id: 1, q: "Teman tongkrongan tiba-tiba nyinyir dan menghakimi pilihan hidupmu. Sikap Resbob Mentality?", opts: [{ t: "Santai, Tuhan cuma nyuruh jadi peserta, bukan juri.", s: 4 }, { t: "Bales sindir halus di story biar dia sadar.", s: 3 }, { t: "Langsung debat panas di grup WA.", s: 2 }, { t: "Overthinking seharian sampai susah tidur.", s: 1 }] },
+      { id: 2, q: "Mantan yang dulu ninggalin tiba-tiba chat 'aku kangen, boleh pulang?'. Jawabanmu?", opts: [{ t: "Maaf, aku bukan tempatmu pulang setelah dipakai orang lain.", s: 4 }, { t: "Baca doang, terus arsipkan chatnya.", s: 3 }, { t: "Tanya dulu maksudnya apa biar jelas.", s: 2 }, { t: "Langsung jemput karena masih sayang.", s: 1 }] },
+      { id: 3, q: "Lagi di puncak kesuksesan tapi mulai capek sama tekanannya. Prinsip Pasal 1 Ayat 3?", opts: [{ t: "Kalau capek di atas ya tinggal pindah ke bawah, santai.", s: 4 }, { t: "Tetap bertahan walau kepala mau pecah.", s: 3 }, { t: "Pamer terus biar orang ngira hidup kita sempurna.", s: 2 }, { t: "Mengeluh tiap jam di media sosial.", s: 1 }] },
+      { id: 4, q: "Target utama kamu bangun pagi dan kerja keras tiap hari menurut Pasal 7 Ayat 2?", opts: [{ t: "Malas basa-basi, target kita cari uang bukan cari muka.", s: 4 }, { t: "Cari uang sekaligus jaga image di depan atasan.", s: 3 }, { t: "Yang penting kelihatan sibuk di kantor.", s: 2 }, { t: "Cari validasi biar dipuji semua orang.", s: 1 }] },
+      { id: 5, q: "Ada orang yang kerjanya cuma mencaci dan meremehkan progresmu. Langkah terbaik?", opts: [{ t: "Diam dan buktikan bahwa mereka hanya pandai bicara.", s: 4 }, { t: "Catat namanya, nanti dibalas pas udah sukses.", s: 3 }, { t: "Bikin thread klarifikasi panjang di X.", s: 2 }, { t: "Ikut-ikutan menghina balik di kolom komentar.", s: 1 }] },
+      { id: 6, q: "Menurut Pasal 8 Ayat 3, posisi paling aman dalam menjalani hidup adalah...", opts: [{ t: "Putih terlalu suci, hitam terlalu berandal, cari aman ya abu-abu.", s: 4 }, { t: "Jadi seputih mungkin biar nggak pernah disalahin.", s: 3 }, { t: "Sekalian jadi berandal biar ditakuti.", s: 2 }, { t: "Ikut arus mayoritas aja biar gampang.", s: 1 }] },
+      { id: 7, q: "Kamu dengar ada orang ngomongin kejelekanmu di belakang padahal kamu udah bersikap baik.", opts: [{ t: "Biar mandi 7x sehari, kita tetap busuk di cerita orang lain.", s: 4 }, { t: "Samperin langsung buat minta penjelasan.", s: 3 }, { t: "Ubah sifat biar dia mau suka sama kita.", s: 2 }, { t: "Sedih dan langsung menjauh dari pergaulan.", s: 1 }] },
+      { id: 8, q: "Seseorang sengaja memancing emosimu dengan provokasi kecil. Menurut Ilmu #3?", opts: [{ t: "Kalau ada yang kasih percikan, kita ledakin sekalian.", s: 4 }, { t: "Tahan dulu, lihat seberapa jauh dia berani.", s: 3 }, { t: "Laporin ke admin grup biar di-kick.", s: 2 }, { t: "Minta maaf duluan walau nggak salah.", s: 1 }] },
+      { id: 9, q: "Ada orang bilang dia nggak suka sama gaya hidup dan karaktermu. Responmu?", opts: [{ t: "Tidak suka? Tidak masalah! Saya hidup bukan untuk membuat anda terkesan.", s: 4 }, { t: "Terserah deh, yang penting nggak ganggu.", s: 3 }, { t: "Tanya kurangnya di mana biar bisa diperbaiki.", s: 2 }, { t: "Langsung ganti gaya biar diterima dia.", s: 1 }] },
+      { id: 10, q: "Menurut Pasal 2 Ayat 2, apa hadiah spesial bagi orang yang sabar?", opts: [{ t: "Orang sabar kuburannya pakai AC.", s: 4 }, { t: "Dapat ketenangan batin dan rezeki lancar.", s: 3 }, { t: "Dapat pujian dari tetangga sekitar.", s: 2 }, { t: "Nggak ada hadiahnya, cuma capek.", s: 1 }] },
+      { id: 11, q: "Temanmu sok paling keren padahal kamu pegang semua foto aib lamanya. Pikiranmu?", opts: [{ t: "Jangan banyak gaya dah lu, aib lu masih rapi di galeri tersembunyi gw.", s: 4 }, { t: "Senyum tipis aja sambil nyimpan rahasia.", s: 3 }, { t: "Langsung sebarin ke grup biar rame.", s: 2 }, { t: "Hapus fotonya karena nggak tega.", s: 1 }] },
+      { id: 12, q: "Menurut Pasal 4 Ayat 4, bagaimana cara paling umum mematikan lampu?", opts: [{ t: "Dengan mematikan saklar atau tombolnya.", s: 4 }, { t: "Cabut bohlamnya pelan-pelan.", s: 3 }, { t: "Tunggu sampai token listriknya habis.", s: 2 }, { t: "Tutup mata rapat-rapat biar gelap.", s: 1 }] },
+      { id: 13, q: "Apa musuh paling berat yang harus dilawan manusia menurut Pasal 6 Ayat 2?", opts: [{ t: "Kesombongan diri sendiri.", s: 4 }, { t: "Ribuan orang bersenjata lengkap.", s: 3 }, { t: "Rasa malas bangun di hari Senin.", s: 2 }, { t: "Komentar netizen yang pedas.", s: 1 }] },
+      { id: 14, q: "Bagaimana prinsip eksistensi yang elegan menurut Pasal 1 Ayat 4?", opts: [{ t: "Jangan terlalu terang, cukup ada dan tak kunjung padam.", s: 4 }, { t: "Harus paling bersinar biar semua mata tertuju ke kita.", s: 3 }, { t: "Menghilang total biar kelihatan misterius.", s: 2 }, { t: "Menyala terang di awal lalu langsung redup.", s: 1 }] },
+      { id: 15, q: "Menurut Pasal 10 Ayat 1, apa syarat utama selain menjadi orang yang berhasil?", opts: [{ t: "Jangan sampai ngga berhasil jadi orang.", s: 4 }, { t: "Harus punya saldo rekening miliaran.", s: 3 }, { t: "Harus viral minimal sekali seumur hidup.", s: 2 }, { t: "Jangan lupa traktir semua kenalan.", s: 1 }] },
+      { id: 16, q: "Kamu melihat banyak orang berlomba pamer pencapaian di media sosial. Pandanganmu?", opts: [{ t: "Hidup itu perjalanan bukan perlombaan.", s: 4 }, { t: "Boleh ikut lomba asal jangan sampai stres.", s: 3 }, { t: "Harus ngebut biar nggak kalah gengsi.", s: 2 }, { t: "Langsung minder dan hapus aplikasi.", s: 1 }] },
+      { id: 17, q: "Pasal 5 Ayat 4 mengajarkan kita untuk menjadi seseorang yang...", opts: [{ t: "Dibutuhkan semua orang, bukan sekadar diinginkan.", s: 4 }, { t: "Diinginkan dan dipuja semua orang.", s: 3 }, { t: "Ditakuti oleh semua lawan.", s: 2 }, { t: "Tidak dikenal siapa-siapa.", s: 1 }] },
+      { id: 18, q: "Saat sedang marah besar, bagaimana cara mengendalikannya menurut Ilmu #2?", opts: [{ t: "Sembunyikan emosimu dalam diam, perlihatkan sabarmu dengan senyuman.", s: 4 }, { t: "Tarik napas lalu curhat ke teman dekat.", s: 3 }, { t: "Tulis status sindiran panjang lebar.", s: 2 }, { t: "Luapkan langsung di tempat biar lega.", s: 1 }] },
+      { id: 19, q: "Apa etika hidup paling mendasar menurut Pasal 4 Ayat 1?", opts: [{ t: "Jangan urusin yang bukan urusan kita.", s: 4 }, { t: "Ikut campur sedikit kalau lagi gabut.", s: 3 }, { t: "Selalu kasih nasihat walau nggak diminta.", s: 2 }, { t: "Kepoin semua drama orang biar update.", s: 1 }] },
+      { id: 20, q: "Pasal 10 Ayat 2 mengingatkan: 'Mendung belum tentu hujan, ganteng belum tentu...'", opts: [{ t: "Kasih jajan.", s: 4 }, { t: "Setia selamanya.", s: 3 }, { t: "Punya kendaraan bagus.", s: 2 }, { t: "Rajin menabung.", s: 1 }] },
+      { id: 21, q: "Jika kenakalan masa muda diumbar terus-terusan, apa akibatnya menurut Pasal 3 Ayat 4?", opts: [{ t: "Nanti diketawain sama yang udah insap.", s: 4 }, { t: "Bikin makin disegani di tongkrongan.", s: 3 }, { t: "Cepat dapat banyak pengikut baru.", s: 2 }, { t: "Nggak ada efeknya sama sekali.", s: 1 }] },
+      { id: 22, q: "Menurut Pasal 7 Ayat 3, pengkhianatan paling sering datang dari siapa?", opts: [{ t: "Dari mereka yang kita percayai.", s: 4 }, { t: "Dari musuh yang terang-terangan membenci kita.", s: 3 }, { t: "Dari orang asing yang baru kenal.", s: 2 }, { t: "Dari nasib yang kurang beruntung.", s: 1 }] },
+      { id: 23, q: "Bagaimana sikap kita terhadap pendidikan menurut Pasal 2 Ayat 3?", opts: [{ t: "Bukan pendidikan yang gw ikutin, tapi pendidikan yang ikutin gw.", s: 4 }, { t: "Ikuti kurikulum dengan sangat kaku.", s: 3 }, { t: "Belajar cuma pas mau ujian aja.", s: 2 }, { t: "Bolos terus biar kelihatan keren.", s: 1 }] },
+      { id: 24, q: "Pasal 5 Ayat 2 berpesan: 'Gapapa kurang tidur, asal jangan sampai lupa...'", opts: [{ t: "Kurang bersyukur.", s: 4 }, { t: "Minum kopi tiga gelas.", s: 3 }, { t: "Update story tengah malam.", s: 2 }, { t: "Tidur siang empat jam.", s: 1 }] },
+      { id: 25, q: "Apa filosofi bangun pagi menurut Pasal 6 Ayat 3?", opts: [{ t: "Bangun lebih awal dan biarkan matahari melihatmu bersinar.", s: 4 }, { t: "Bangun siang asal kerjaan tetap beres.", s: 3 }, { t: "Bangun pas matahari udah terik biar hangat.", s: 2 }, { t: "Nggak usah tidur sekalian biar produktif.", s: 1 }] },
+      { id: 26, q: "Menurut Pasal 2 Ayat 4, peran apa yang harus kita ambil di tengah konflik?", opts: [{ t: "Jadilah perangkul di sela-sela pemukul.", s: 4 }, { t: "Jadi penonton yang rekam pakai HP.", s: 3 }, { t: "Ikut memukul biar cepat selesai.", s: 2 }, { t: "Kabur duluan sebelum kena imbas.", s: 1 }] },
+      { id: 27, q: "Lagi nungguin kepastian yang tak kunjung datang. Istilah kerennya di Pasal 9 Ayat 3?", opts: [{ t: "Kita mah nunggu aja terus, istilah katanya waiting.", s: 4 }, { t: "Loading tanpa batas waktu.", s: 3 }, { t: "Ghosting berjamaah.", s: 2 }, { t: "Pending sampai tahun depan.", s: 1 }] },
+      { id: 28, q: "Apa perbedaan era orang lain dengan era Resbob menurut Sabda #4?", opts: [{ t: "Setiap orang ada eranya, tapi setiap era ada Resbob.", s: 4 }, { t: "Semua era pasti cepat berlalu dan dilupakan.", s: 3 }, { t: "Era cuma bertahan satu minggu di FYP.", s: 2 }, { t: "Tidak ada yang abadi di internet.", s: 1 }] },
+      { id: 29, q: "Saat menghadapi masalah rumit, peringatan Pasal 8 Ayat 4 adalah...", opts: [{ t: "Jangan sampai gagal paham, apalagi pahamnya gagal.", s: 4 }, { t: "Pura-pura paham aja biar cepat kelar.", s: 3 }, { t: "Serahkan sepenuhnya pada takdir.", s: 2 }, { t: "Hindari semua diskusi yang berat.", s: 1 }] },
+      { id: 30, q: "Apa semboyan penutup Resbob dalam Sabda #6 dan Sabda #7?", opts: [{ t: "Ga ada istilah redup atau padam—terus menyala, terus berkarya.", s: 4 }, { t: "Istirahat panjang setelah satu karya viral.", s: 3 }, { t: "Ikuti tren sesaat lalu menghilang.", s: 2 }, { t: "Berhenti berkarya saat mulai dikritik.", s: 1 }] }
+    ];
+
+    /* ==========================================================================
+       2. 25 GALERI WALLPAPER TEMPLATES + 25 STUDIO CARD TEMPLATES (50 TOTAL)
+       ========================================================================== */
+    const WP_TEMPLATES = [
+      { id: "wp-obsidian", name: "Obsidian Glass", swatch: "#181c26", bg: ["#080a10","#111827"], fg: "#f8fafc", acc: "#38bdf8", style: "glass" },
+      { id: "wp-bauhaus", name: "Swiss Bauhaus", swatch: "#dc2626", bg: ["#f4f1ea","#ebe6da"], fg: "#111827", acc: "#dc2626", style: "bauhaus" },
+      { id: "wp-vinyl", name: "Vinyl Sleeve", swatch: "#27272a", bg: ["#18181b","#09090b"], fg: "#f4f4f5", acc: "#ef4444", style: "vinyl" },
+      { id: "wp-receipt", name: "Thermal Receipt", swatch: "#e2e8f0", bg: ["#1e293b","#0f172a"], fg: "#0f172a", acc: "#64748b", style: "receipt" },
+      { id: "wp-cinema", name: "Cinema 2.39:1", swatch: "#eab308", bg: ["#0f172a","#090d16"], fg: "#fde047", acc: "#f8fafc", style: "cinema" },
+      { id: "wp-tarot", name: "Tarot Gold", swatch: "#1e1b4b", bg: ["#0f1024","#1e1b4b"], fg: "#fef3c7", acc: "#d4af37", style: "tarot" },
+      { id: "wp-brutalist", name: "Brutalist Poster", swatch: "#bef264", bg: ["#bef264","#a3e635"], fg: "#0f172a", acc: "#0f172a", style: "brutalist" },
+      { id: "wp-blueprint", name: "Blueprint CAD", swatch: "#1d4ed8", bg: ["#173c7a","#1e3a8a"], fg: "#f8fafc", acc: "#93c5fd", style: "blueprint" },
+      { id: "wp-neotokyo", name: "Neo Tokyo Neon", swatch: "#ec4899", bg: ["#090514","#1b0b2e"], fg: "#fdf2f8", acc: "#ec4899", style: "neon" },
+      { id: "wp-broadsheet", name: "Vintage Broadsheet", swatch: "#e7dfd1", bg: ["#eae3d2","#dfd6c1"], fg: "#1c1917", acc: "#57534e", style: "broadsheet" },
+      { id: "wp-polaroid", name: "Polaroid Tape", swatch: "#78716c", bg: ["#292524","#1c1917"], fg: "#1c1917", acc: "#d6d3d1", style: "polaroid" },
+      { id: "wp-cassette", name: "Cassette J-Card", swatch: "#f97316", bg: ["#1c1917","#0c0a09"], fg: "#fafaf9", acc: "#f97316", style: "cassette" },
+      { id: "wp-acid", name: "Acid Chrome", swatch: "#22d3ee", bg: ["#0f172a","#334155"], fg: "#f8fafc", acc: "#22d3ee", style: "chrome" },
+      { id: "wp-washi", name: "Zen Washi Paper", swatch: "#d6ccc2", bg: ["#e8e2d8","#dfd7ca"], fg: "#292524", acc: "#78716c", style: "washi" },
+      { id: "wp-riso", name: "Risograph Duotone", swatch: "#fb923c", bg: ["#faf3e3","#f3e8d2"], fg: "#1e1b4b", acc: "#ea580c", style: "riso" },
+      { id: "wp-boarding", name: "Metro Boarding Pass", swatch: "#0ea5e9", bg: ["#0c4a6e","#082f49"], fg: "#0f172a", acc: "#0284c7", style: "boarding" },
+      { id: "wp-os95", name: "Retro OS 95 Window", swatch: "#cbd5e1", bg: ["#008080","#006666"], fg: "#0f172a", acc: "#1d4ed8", style: "os95" },
+      { id: "wp-vip", name: "VIP Concert Pass", swatch: "#a855f7", bg: ["#111827","#3b0764"], fg: "#faf5ff", acc: "#c084fc", style: "vip" },
+      { id: "wp-concrete", name: "Raw Concrete Grid", swatch: "#71717a", bg: ["#52525b","#3f3f46"], fg: "#fafafa", acc: "#d4d4d8", style: "grid" },
+      { id: "wp-botanical", name: "Botanical Editorial", swatch: "#15803d", bg: ["#14532d","#052e16"], fg: "#f0fdf4", acc: "#86efac", style: "botanical" },
+      { id: "wp-mercury", name: "Liquid Mercury", swatch: "#94a3b8", bg: ["#1e293b","#0f172a"], fg: "#f8fafc", acc: "#cbd5e1", style: "chrome" },
+      { id: "wp-magazine", name: "Magazine Cover", swatch: "#f5f0e6", bg: ["#f6f2eb","#ebe3d5"], fg: "#111827", acc: "#b91c1c", style: "magazine" },
+      { id: "wp-terminal", name: "Cyber Terminal", swatch: "#10b981", bg: ["#040d0a","#020604"], fg: "#34d399", acc: "#10b981", style: "terminal" },
+      { id: "wp-museum", name: "Museum Placard", swatch: "#d4d4d8", bg: ["#d4d4d8","#a1a1aa"], fg: "#18181b", acc: "#52525b", style: "museum" },
+      { id: "wp-airmail", name: "Airmail Postcard", swatch: "#ef4444", bg: ["#fdfbf7","#f5efe6"], fg: "#1e293b", acc: "#dc2626", style: "airmail" }
+    ];
+
+    const STUDIO_TEMPLATES = [
+      { id: "st-editorial", name: "Editorial Minimal", swatch: "#f8fafc", bg: ["#f8fafc","#e2e8f0"], fg: "#0f172a", acc: "#64748b", style: "minimal" },
+      { id: "st-frosted", name: "Glass Frosted Card", swatch: "#38bdf8", bg: ["#090d16","#172554"], fg: "#f8fafc", acc: "#38bdf8", style: "glass" },
+      { id: "st-neon", name: "Neon Outline", swatch: "#f43f5e", bg: ["#09090b","#18181b"], fg: "#fff1f2", acc: "#f43f5e", style: "neon" },
+      { id: "st-darkgold", name: "Dark Gold Luxe", swatch: "#d4af37", bg: ["#0c0a09","#1c1917"], fg: "#fef3c7", acc: "#d4af37", style: "tarot" },
+      { id: "st-pullquote", name: "Magazine Pull-Quote", swatch: "#e11d48", bg: ["#fffbf5","#f5efe6"], fg: "#18181b", acc: "#e11d48", style: "magazine" },
+      { id: "st-note", name: "Tweet / Note Card", swatch: "#0ea5e9", bg: ["#0f172a","#1e293b"], fg: "#f8fafc", acc: "#38bdf8", style: "note" },
+      { id: "st-typewriter", name: "Typewriter Paper", swatch: "#d6d3d1", bg: ["#ebe6dc","#dfd8ca"], fg: "#292524", acc: "#78716c", style: "broadsheet" },
+      { id: "st-glitch", name: "Cyber Glitch Frame", swatch: "#22d3ee", bg: ["#030712","#111827"], fg: "#ecfeff", acc: "#22d3ee", style: "terminal" },
+      { id: "st-pastel", name: "Pastel Gradient Mesh", swatch: "#f472b6", bg: ["#fdf2f8","#e0f2fe"], fg: "#1e1b4b", acc: "#db2777", style: "glass" },
+      { id: "st-polaroid", name: "Polaroid Frame", swatch: "#57534e", bg: ["#292524","#1c1917"], fg: "#18181b", acc: "#78716c", style: "polaroid" },
+      { id: "st-brutyel", name: "Brutalist Yellow", swatch: "#facc15", bg: ["#facc15","#eab308"], fg: "#09090b", acc: "#09090b", style: "brutalist" },
+      { id: "st-emerald", name: "Emerald Velvet", swatch: "#059669", bg: ["#022c22","#064e3b"], fg: "#ecfdf5", acc: "#34d399", style: "botanical" },
+      { id: "st-midnight", name: "Midnight Aura", swatch: "#6366f1", bg: ["#0b0f19","#1e1b4b"], fg: "#eef2ff", acc: "#818cf8", style: "glass" },
+      { id: "st-espresso", name: "Warm Espresso", swatch: "#78350f", bg: ["#29180d","#451a03"], fg: "#fef3c7", acc: "#f59e0b", style: "washi" },
+      { id: "st-blueprint", name: "Blueprint Tech", swatch: "#2563eb", bg: ["#1e3a8a","#172554"], fg: "#eff6ff", acc: "#60a5fa", style: "blueprint" },
+      { id: "st-newsclip", name: "Newspaper Clip", swatch: "#d6ccc2", bg: ["#e7e1d5","#d9d0be"], fg: "#1c1917", acc: "#57534e", style: "broadsheet" },
+      { id: "st-sunset", name: "Sunset Vapor", swatch: "#fb7185", bg: ["#31102f","#c2410c"], fg: "#fff7ed", acc: "#fdba74", style: "cinema" },
+      { id: "st-monoink", name: "Monochrome Ink", swatch: "#18181b", bg: ["#000000","#09090b"], fg: "#ffffff", acc: "#71717a", style: "minimal" },
+      { id: "st-street", name: "Streetwear Tag", swatch: "#ef4444", bg: ["#18181b","#27272a"], fg: "#fafafa", acc: "#ef4444", style: "cassette" },
+      { id: "st-chalk", name: "Chalkboard Studio", swatch: "#334155", bg: ["#1e293b","#0f172a"], fg: "#f1f5f9", acc: "#94a3b8", style: "grid" },
+      { id: "st-serif", name: "Luxury Serif Card", swatch: "#c2a878", bg: ["#1c1917","#0c0a09"], fg: "#f5f0e6", acc: "#c2a878", style: "tarot" },
+      { id: "st-halftone", name: "Comic Halftone", swatch: "#f97316", bg: ["#fff7ed","#ffedd5"], fg: "#0f172a", acc: "#ea580c", style: "riso" },
+      { id: "st-aurora", name: "Frosted Aurora", swatch: "#14b8a6", bg: ["#042f2e","#0f172a"], fg: "#f0fdfa", acc: "#2dd4bf", style: "glass" },
+      { id: "st-vinyllbl", name: "Vinyl Label", swatch: "#dc2626", bg: ["#18181b","#09090b"], fg: "#fafafa", acc: "#dc2626", style: "vinyl" },
+      { id: "st-archival", name: "Archival Stamp", swatch: "#b91c1c", bg: ["#f3ece0","#e6dccb"], fg: "#292524", acc: "#b91c1c", style: "airmail" }
+    ];
+
+    const RATIO_DIMS = {
+      "1:1": { w: 1080, h: 1080, cls: "r-1-1" },
+      "4:5": { w: 1080, h: 1350, cls: "r-4-5" },
+      "9:16": { w: 1080, h: 1920, cls: "r-9-16" },
+      "16:9": { w: 1920, h: 1080, cls: "r-16-9" }
+    };
+
+    const FONT_PX = { sm: "13.5px", md: "16px", lg: "18.5px" };
+
+    /* ==========================================================================
+       3. STATE & SAFE LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = "kitabresbob_v543_state";
+    const DEFAULT_SITE = {
+      qrVisible: true,
+      qrHandle: "@nicegang.archive",
+      qrTitle: "Dukung Kreator KitabResbob",
+      qrMsg: "Scan QRIS buat traktir kopi kreator biar arsip Nicegang terus menyala dan bebas iklan!",
+      qrImage: ""
+    };
+
+    let state = {
+      view: "beranda",
+      theme: "dark",
+      font: "md",
+      safeMode: false,
+      quotes: JSON.parse(JSON.stringify(BASE_QUOTES)),
+      favs: [],
+      heroId: 1,
+      gachaId: 1,
+      pasalLayout: "card",
+      tagFilter: "Semua",
+      wpRatio: "9:16",
+      galeriQuoteId: 1,
+      activeWpTemplate: WP_TEMPLATES[0].id,
+      studioQuoteId: 1,
+      studioTemplate: STUDIO_TEMPLATES[0].id,
+      studioRatio: "4:5",
+      studioAlign: "center",
+      studioSize: "md",
+      studioCustomText: "",
+      quickCardQuoteId: 1,
+      site: { ...DEFAULT_SITE },
+      adminAuthed: false
+    };
+
+    let templatePortalMode = "studio";
+    let quotePortalMode = "galeri";
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.theme) state.theme = saved.theme;
+          if (saved.font) state.font = saved.font;
+          if (typeof saved.safeMode === "boolean") state.safeMode = saved.safeMode;
+          if (Array.isArray(saved.quotes) && saved.quotes.length) state.quotes = saved.quotes;
+          if (Array.isArray(saved.favs)) state.favs = saved.favs;
+          if (saved.site) state.site = { ...DEFAULT_SITE, ...saved.site };
+        }
+      } catch (e) { console.warn("Storage load fallback:", e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          font: state.font,
+          safeMode: state.safeMode,
+          quotes: state.quotes,
+          favs: state.favs,
+          site: state.site
+        }));
+      } catch (e) { showToast("Penyimpanan lokal penuh."); }
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION, THEME & GLOBAL FONT SCALING
+       ========================================================================== */
+    const VIEWS = ["beranda", "pasal", "galeri", "lab", "pengaturan"];
+
+    function switchView(v) {
+      if (!VIEWS.includes(v)) return;
+      state.view = v;
+      document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "view-" + v));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      document.querySelectorAll(".mob-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      updateNavPills();
+      closeAllPortals();
+
+      if (v === "galeri") renderGaleriGrid();
+      if (v === "lab") renderStudioCanvas();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function updateNavPills() {
+      const idx = VIEWS.indexOf(state.view);
+      const mobPill = document.getElementById("mobilePill");
+      if (mobPill) mobPill.style.transform = `translateX(${idx * 100}%)`;
+
+      const deskNav = document.getElementById("desktopNav");
+      const deskPill = document.getElementById("desktopNavPill");
+      const activeBtn = deskNav ? deskNav.querySelector(`.nav-btn[data-view="${state.view}"]`) : null;
+      if (deskPill && activeBtn) {
+        deskPill.style.width = activeBtn.offsetWidth + "px";
+        deskPill.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+      }
+    }
+
+    function setTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      syncAppearanceButtons();
+      saveState();
+    }
+
+    function setFontSize(f) {
+      if (!FONT_PX[f]) return;
+      state.font = f;
+      document.documentElement.setAttribute("data-font", f);
+      document.documentElement.style.fontSize = FONT_PX[f];
+      syncAppearanceButtons();
+      saveState();
+      setTimeout(updateNavPills, 30);
+    }
+
+    function syncAppearanceButtons() {
+      document.querySelectorAll("[data-th]").forEach(b => b.className = b.dataset.th === state.theme ? "btn-primary" : "btn-pill");
+      document.querySelectorAll("[data-fn]").forEach(b => b.className = b.dataset.fn === state.font ? "btn-primary" : "btn-pill");
+      const lbl = state.safeMode ? "Aktif (Sensor)" : "Nonaktif";
+      const b1 = document.getElementById("safeModeBtnSettings");
+      const b2 = document.getElementById("safeModeBtnSheet");
+      if (b1) b1.textContent = lbl;
+      if (b2) b2.textContent = lbl;
+    }
+
+    function toggleSafeMode() {
+      state.safeMode = !state.safeMode;
+      saveState();
+      syncAppearanceButtons();
+      renderBeranda();
+      renderPasal();
+      showToast(state.safeMode ? "Mode Aman Aktif" : "Mode Aman Nonaktif");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, msg = "Disalin ke papan klip") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      } catch (e) { showToast("Gagal menyalin"); }
+    }
+
+    function getQuoteById(id) {
+      return state.quotes.find(q => q.id === Number(id)) || state.quotes[0];
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    /* ==========================================================================
+       5. TAB 1: BERANDA & CREATOR QR DONATION CARD
+       ========================================================================== */
+    function renderBeranda() {
+      const q = getQuoteById(state.heroId);
+      if (!q) return;
+
+      const tagsHtml = (q.tags || []).map(t => `<span class="badge">${escapeHtml(t)}</span>`).join("");
+      document.getElementById("heroMetaBadges").innerHTML = `<span class="badge">${escapeHtml(q.pasal)}</span>${tagsHtml}`;
+      document.getElementById("heroQuoteText").textContent = state.safeMode && q.nsfw
+        ? "[Disembunyikan oleh Mode Aman]"
+        : `“${q.text}”`;
+      document.getElementById("heroFavBtn").textContent = state.favs.includes(q.id) ? "★ Tersimpan" : "☆ Favorit";
+
+      document.getElementById("statTotal").textContent = state.quotes.length;
+      document.getElementById("statFav").textContent = state.favs.length;
+
+      // Creator QR Donation Card
+      const qrCard = document.getElementById("creatorQrCard");
+      qrCard.style.display = state.site.qrVisible ? "flex" : "none";
+      document.getElementById("qrCreatorHandle").textContent = state.site.qrHandle || "@nicegang.archive";
+      document.getElementById("qrCardTitle").textContent = state.site.qrTitle;
+      document.getElementById("qrCardMsg").textContent = state.site.qrMsg;
+
+      const miniC = document.getElementById("donationQrMini");
+      const miniImg = document.getElementById("donationQrImg");
+      if (state.site.qrImage) {
+        miniC.style.display = "none";
+        miniImg.style.display = "block";
+        miniImg.src = state.site.qrImage;
+      } else {
+        miniImg.style.display = "none";
+        miniC.style.display = "block";
+        drawStylizedPlaceholderQR(miniC);
+      }
+
+      // 3 Highlighted Pasal
+      const picks = [state.quotes[0], state.quotes[25] || state.quotes[1], state.quotes[30] || state.quotes[2]].filter(Boolean);
+      document.getElementById("berandaHighlights").innerHTML = picks.map(item => buildQuoteCardHtml(item)).join("");
+    }
+
+    function nextHeroQuote() {
+      const pool = state.safeMode ? state.quotes.filter(q => !q.nsfw) : state.quotes;
+      const pick = pool[Math.floor(Math.random() * pool.length)] || state.quotes[0];
+      state.heroId = pick.id;
+      renderBeranda();
+    }
+
+    function drawStylizedPlaceholderQR(canvas) {
+      const ctx = canvas.getContext("2d");
+      const s = canvas.width;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, s, s);
+      const cells = 21;
+      const pad = Math.round(s * 0.08);
+      const cell = (s - pad * 2) / cells;
+      ctx.fillStyle = "#0f172a";
+
+      const drawFinder = (gx, gy) => {
+        ctx.fillRect(pad + gx * cell, pad + gy * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(pad + (gx + 1) * cell, pad + (gy + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(pad + (gx + 2) * cell, pad + (gy + 2) * cell, 3 * cell, 3 * cell);
+      };
+      drawFinder(0, 0);
+      drawFinder(cells - 7, 0);
+      drawFinder(0, cells - 7);
+
+      let seed = 4219;
+      for (let y = 0; y < cells; y++) {
+        for (let x = 0; x < cells; x++) {
+          const inFinder = (x < 8 && y < 8) || (x >= cells - 8 && y < 8) || (x < 8 && y >= cells - 8);
+          if (inFinder) continue;
+          seed = (seed * 16807) % 2147483647;
+          if (seed % 2 === 0) ctx.fillRect(pad + x * cell, pad + y * cell, cell * 0.92, cell * 0.92);
+        }
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(s * 0.28, s * 0.41, s * 0.44, s * 0.18);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = `700 ${Math.round(s * 0.072)}px Plus Jakarta Sans, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("QRIS Kreator", s / 2, s / 2);
+    }
+
+    function openQrZoom() {
+      document.getElementById("qrZoomTitle").textContent = state.site.qrTitle;
+      document.getElementById("qrZoomMsg").textContent = state.site.qrMsg;
+      const c = document.getElementById("qrZoomCanvas");
+      const img = document.getElementById("qrZoomImg");
+      if (state.site.qrImage) {
+        c.style.display = "none";
+        img.style.display = "block";
+        img.src = state.site.qrImage;
+      } else {
+        img.style.display = "none";
+        c.style.display = "block";
+        drawStylizedPlaceholderQR(c);
+      }
+      openSheet("qrZoomSheet");
+    }
+
+    function downloadDonationQr() {
+      const out = document.createElement("canvas");
+      out.width = 900; out.height = 1060;
+      const ctx = out.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "700 34px Plus Jakarta Sans, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(state.site.qrTitle, 450, 74);
+
+      const finish = () => {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 22px JetBrains Mono, monospace";
+        ctx.fillText(`${state.site.qrHandle || "@nicegang.archive"} · KitabResbob`, 450, 995);
+        const a = document.createElement("a");
+        a.download = "kitabresbob-qris-kreator.png";
+        a.href = out.toDataURL("image/png");
+        a.click();
+        showToast("QR Donasi disimpan");
+      };
+
+      if (state.site.qrImage) {
+        const im = new Image();
+        im.onload = () => { ctx.drawImage(im, 90, 125, 720, 720); finish(); };
+        im.src = state.site.qrImage;
+      } else {
+        const tmp = document.createElement("canvas");
+        tmp.width = 720; tmp.height = 720;
+        drawStylizedPlaceholderQR(tmp);
+        ctx.drawImage(tmp, 90, 125);
+        finish();
+      }
+    }
+
+    /* ==========================================================================
+       6. TAB 2: PASAL ARCHIVE
+       ========================================================================== */
+    function renderTagChips() {
+      const allTags = ["Semua", "Favorit", "Mentalitas", "Keuangan", "Relasi", "Realita", "Tongkrongan", "Karier"];
+      document.getElementById("tagChips").innerHTML = allTags.map(t => `
+        <button class="chip ${state.tagFilter === t ? "active" : ""}" onclick="setTagFilter('${t}')">${t === "Favorit" ? "★ Favorit" : t}</button>
+      `).join("");
+    }
+
+    function setTagFilter(t) {
+      state.tagFilter = t;
+      renderTagChips();
+      renderPasal();
+    }
+
+    function buildQuoteCardHtml(q) {
+      const isFav = state.favs.includes(q.id);
+      const cens = state.safeMode && q.nsfw;
+      return `
+        <article class="liquid-card quote-card">
+          <div class="quote-card-top">
+            <span class="quote-pasal">${escapeHtml(q.pasal)}</span>
+            <span class="badge">${escapeHtml(q.source)}${q.nsfw ? " · 18+" : ""}</span>
+          </div>
+          <p class="quote-text ${cens ? "censored" : ""}" onclick="if(this.classList.contains('censored'))this.classList.toggle('revealed')">“${escapeHtml(q.text)}”</p>
+          <div class="quote-card-foot">
+            <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+              ${(q.tags || []).map(tg => `<span class="badge" style="font-size:0.65rem;">${escapeHtml(tg)}</span>`).join("")}
+            </div>
+            <div class="quote-actions">
+              <button class="mini-act ${isFav ? "fav-on" : ""}" onclick="toggleFav(${q.id})" title="Favorit">${isFav ? "★" : "☆"}</button>
+              <button class="mini-act" onclick="copyQuoteById(${q.id})" title="Salin">❐</button>
+              <button class="mini-act" onclick="openCardModal(${q.id})" title="Kartu PNG">▣</button>
+              <button class="mini-act" onclick="openFocusMode(${q.id})" title="Mode Fokus">◎</button>
+              <button class="mini-act" onclick="shareQuoteById(${q.id})" title="Bagikan">↗</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderPasal() {
+      const qStr = (document.getElementById("pasalSearch")?.value || "").toLowerCase().trim();
+      const list = state.quotes.filter(item => {
+        if (state.tagFilter === "Favorit" && !state.favs.includes(item.id)) return false;
+        if (state.tagFilter !== "Semua" && state.tagFilter !== "Favorit" && !(item.tags || []).includes(state.tagFilter)) return false;
+        if (qStr) {
+          const hay = `${item.pasal} ${item.source} ${(item.tags || []).join(" ")} ${item.text}`.toLowerCase();
+          if (!hay.includes(qStr)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById("pasalContainer");
+      if (!list.length) {
+        container.className = "";
+        container.innerHTML = `<div class="liquid-card" style="padding:2rem;text-align:center;color:var(--text-2);">Tidak ada pasal yang cocok.</div>`;
+        return;
+      }
+
+      if (state.pasalLayout === "card") {
+        container.className = "quotes-grid";
+        container.innerHTML = list.map(q => buildQuoteCardHtml(q)).join("");
+      } else {
+        container.className = "compact-list";
+        container.innerHTML = list.map(q => {
+          const isFav = state.favs.includes(q.id);
+          return `
+            <div class="liquid-card compact-row">
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:0.74rem;color:var(--text-2);font-family:var(--font-mono);">${escapeHtml(q.pasal)} · ${escapeHtml(q.source)}</div>
+                <div style="font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0.15rem;">${state.safeMode && q.nsfw ? "[Sensor Mode Aman]" : escapeHtml(q.text)}</div>
+              </div>
+              <div style="display:flex;gap:0.2rem;flex-shrink:0;">
+                <button class="mini-act ${isFav ? "fav-on" : ""}" onclick="toggleFav(${q.id})">${isFav ? "★" : "☆"}</button>
+                <button class="mini-act" onclick="copyQuoteById(${q.id})">❐</button>
+                <button class="mini-act" onclick="openCardModal(${q.id})">▣</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+    }
+
+    function togglePasalLayout() {
+      state.pasalLayout = state.pasalLayout === "card" ? "compact" : "card";
+      document.getElementById("viewModeBtn").textContent = state.pasalLayout === "card" ? "Tampilan: Kartu" : "Tampilan: Ringkas";
+      renderPasal();
+    }
+
+    function toggleFav(id) {
+      const idx = state.favs.indexOf(id);
+      if (idx >= 0) { state.favs.splice(idx, 1); showToast("Dihapus dari favorit"); }
+      else { state.favs.push(id); showToast("Disimpan ke favorit ★"); }
+      saveState();
+      renderBeranda();
+      renderPasal();
+    }
+
+    function copyQuoteById(id) {
+      const q = getQuoteById(id);
+      copyText(`“${q.text}” — ${q.pasal} · KitabResbob`);
+    }
+
+    async function shareQuoteById(id) {
+      const q = getQuoteById(id);
+      const txt = `“${q.text}” — ${q.pasal} · KitabResbob`;
+      if (navigator.share) {
+        try { await navigator.share({ title: q.pasal, text: txt }); return; } catch (e) {}
+      }
+      copyText(txt, "Teks disalin untuk dibagikan");
+    }
+
+    function submitNewQuote() {
+      const pasal = document.getElementById("subPasal").value.trim() || `Pasal ${state.quotes.length + 1}`;
+      const source = document.getElementById("subSource").value.trim() || "Komunitas";
+      const tag = document.getElementById("subTag").value.trim() || "Mentalitas";
+      const text = document.getElementById("subText").value.trim();
+      const nsfw = document.getElementById("subNsfw").checked;
+      if (!text) return showToast("Isi teks sabda terlebih dahulu");
+      const maxId = state.quotes.reduce((m, q) => Math.max(m, q.id), 0);
+      state.quotes.unshift({ id: maxId + 1, pasal, source, tags: [tag], text, nsfw });
+      saveState();
+      syncQuoteTriggers();
+      renderBeranda();
+      renderPasal();
+      closeSheet("submitSheet");
+      document.getElementById("subText").value = "";
+      showToast("Pasal baru ditambahkan!");
+    }
+
+    /* ==========================================================================
+       7. SHARED CANVAS ENGINE (25 GALERI + 25 STUDIO, STRICT WATERMARK)
+       ========================================================================== */
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const paragraphs = String(text).split(/\n/);
+      const lines = [];
+      for (const p of paragraphs) {
+        const words = p.split(/\s+/);
+        let line = "";
+        for (const w of words) {
+          const test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+      }
+      return lines;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function renderDesignToCanvas(canvas, tplObj, quoteObj, opts = {}) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const ctx = canvas.getContext("2d");
+      const minD = Math.min(W, H);
+      const isWide = W > H;
+      const textStr = (opts.customText && opts.customText.trim()) ? opts.customText.trim() : quoteObj.text;
+      const qText = `“${textStr}”`;
+      const watermark = `${quoteObj.pasal} · KitabResbob`;
+
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+
+      // Base Gradient Background
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, tplObj.bg[0]);
+      g.addColorStop(1, tplObj.bg[1]);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      let fg = tplObj.fg;
+      let acc = tplObj.acc;
+      let fontFam = "'Newsreader', Georgia, serif";
+      let fontWeight = "400";
+      let padX = W * 0.12;
+      let centerY = H * 0.5;
+      const align = opts.align || "center";
+
+      // Distinct Artistic Ornaments per Template Style
+      switch (tplObj.style) {
+        case "glass": {
+          const o1 = ctx.createRadialGradient(W*0.2, H*0.2, 0, W*0.2, H*0.2, minD*0.55);
+          o1.addColorStop(0, acc + "44"); o1.addColorStop(1, "transparent");
+          ctx.fillStyle = o1; ctx.fillRect(0, 0, W, H);
+          drawRoundedRect(ctx, W*0.08, H*0.14, W*0.84, H*0.72, minD*0.045);
+          ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = Math.max(1.5, minD*0.0025); ctx.stroke();
+          padX = W * 0.15;
+          break;
+        }
+        case "bauhaus": {
+          ctx.fillStyle = acc; ctx.fillRect(W*0.08, H*0.08, minD*0.22, minD*0.035);
+          ctx.fillStyle = "#1d4ed8"; ctx.beginPath(); ctx.arc(W*0.85, H*0.15, minD*0.08, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#f59e0b"; ctx.fillRect(W*0.08, H*0.86, W*0.84, minD*0.014);
+          fontFam = "'Plus Jakarta Sans', sans-serif"; fontWeight = "700";
+          break;
+        }
+        case "vinyl": {
+          ctx.fillStyle = "#09090b"; ctx.beginPath(); ctx.arc(W*0.5, H*0.15, minD*0.34, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.lineWidth = 2;
+          for (let r = 0.14; r <= 0.32; r += 0.035) { ctx.beginPath(); ctx.arc(W*0.5, H*0.15, minD*r, 0, Math.PI*2); ctx.stroke(); }
+          ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(W*0.5, H*0.15, minD*0.1, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = tplObj.bg[0]; ctx.fillRect(0, H*0.28, W, H*0.72);
+          centerY = H * 0.58;
+          break;
+        }
+        case "receipt": {
+          ctx.fillStyle = "#f8fafc"; ctx.fillRect(W*0.1, H*0.08, W*0.8, H*0.84);
+          ctx.strokeStyle = "#94a3b8"; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(W*0.15, H*0.2); ctx.lineTo(W*0.85, H*0.2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(W*0.15, H*0.8); ctx.lineTo(W*0.85, H*0.8); ctx.stroke();
+          ctx.setLineDash([]);
+          fontFam = "'JetBrains Mono', monospace"; padX = W * 0.16;
+          break;
+        }
+        case "cinema": {
+          ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, W, H*0.13); ctx.fillRect(0, H*0.87, W, H*0.13);
+          fontFam = "'Plus Jakarta Sans', sans-serif"; fontWeight = "600";
+          break;
+        }
+        case "tarot": {
+          ctx.strokeStyle = acc; ctx.lineWidth = Math.max(2, minD*0.003);
+          ctx.strokeRect(W*0.07, H*0.07, W*0.86, H*0.86);
+          ctx.beginPath(); ctx.arc(W*0.5, H*0.2, minD*0.1, Math.PI, 0); ctx.stroke();
+          break;
+        }
+        case "brutalist": {
+          ctx.fillStyle = "rgba(0,0,0,0.08)";
+          ctx.font = `800 ${Math.round(minD*0.58)}px Plus Jakarta Sans, sans-serif`;
+          ctx.textAlign = "right"; ctx.fillText(String(quoteObj.id).padStart(2,"0"), W*0.95, H*0.84);
+          ctx.fillStyle = fg; ctx.fillRect(0, H*0.06, W, minD*0.025);
+          fontFam = "'Plus Jakarta Sans', sans-serif"; fontWeight = "800";
+          break;
+        }
+        case "blueprint":
+        case "grid": {
+          ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1;
+          for (let x = 0; x < W; x += minD*0.07) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+          for (let y = 0; y < H; y += minD*0.07) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+          ctx.strokeStyle = acc; ctx.lineWidth = 2; ctx.strokeRect(W*0.08, H*0.08, W*0.84, H*0.84);
+          fontFam = "'JetBrains Mono', monospace";
+          break;
+        }
+        case "neon": {
+          ctx.strokeStyle = acc; ctx.lineWidth = Math.max(2.5, minD*0.004);
+          ctx.shadowColor = acc; ctx.shadowBlur = 22;
+          drawRoundedRect(ctx, W*0.08, H*0.1, W*0.84, H*0.8, minD*0.03); ctx.stroke();
+          ctx.shadowBlur = 0;
+          fontFam = "'Plus Jakarta Sans', sans-serif"; fontWeight = "600";
+          break;
+        }
+        case "polaroid": {
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(W*0.09, H*0.09, W*0.82, H*0.82);
+          ctx.fillStyle = "#f4f4f5"; ctx.fillRect(W*0.13, H*0.13, W*0.74, H*0.62);
+          padX = W * 0.16; centerY = H * 0.44;
+          break;
+        }
+        case "os95": {
+          ctx.fillStyle = "#e2e8f0"; ctx.fillRect(W*0.08, H*0.12, W*0.84, H*0.76);
+          ctx.fillStyle = acc; ctx.fillRect(W*0.08, H*0.12, W*0.84, minD*0.065);
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3; ctx.strokeRect(W*0.08, H*0.12, W*0.84, H*0.76);
+          fontFam = "'JetBrains Mono', monospace"; padX = W * 0.14;
+          break;
+        }
+        case "boarding": {
+          drawRoundedRect(ctx, W*0.08, H*0.12, W*0.84, H*0.76, minD*0.04);
+          ctx.fillStyle = "#ffffff"; ctx.fill();
+          ctx.fillStyle = acc; ctx.fillRect(W*0.08, H*0.12, W*0.84, minD*0.08);
+          padX = W * 0.14;
+          break;
+        }
+        case "magazine": {
+          ctx.fillStyle = fg; ctx.font = `700 ${Math.round(minD*0.085)}px Newsreader, Georgia, serif`;
+          ctx.textAlign = "center"; ctx.fillText("KITABRESBOB", W*0.5, H*0.15);
+          ctx.strokeStyle = acc; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(W*0.08, H*0.19); ctx.lineTo(W*0.92, H*0.19); ctx.stroke();
+          centerY = H * 0.55;
+          break;
+        }
+        case "terminal": {
+          ctx.fillStyle = "rgba(16,185,129,0.06)";
+          for (let y = 0; y < H; y += 8) ctx.fillRect(0, y, W, 3);
+          fontFam = "'JetBrains Mono', monospace";
+          break;
+        }
+        case "airmail": {
+          ctx.strokeStyle = acc; ctx.lineWidth = minD*0.012; ctx.setLineDash([minD*0.04, minD*0.025]);
+          ctx.strokeRect(W*0.06, H*0.06, W*0.88, H*0.88); ctx.setLineDash([]);
+          break;
+        }
+        case "museum": {
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(W*0.11, H*0.18, W*0.78, H*0.64);
+          padX = W * 0.16;
+          break;
+        }
+        case "note": {
+          drawRoundedRect(ctx, W*0.08, H*0.2, W*0.84, H*0.6, minD*0.04);
+          ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fill();
+          ctx.strokeStyle = acc + "66"; ctx.lineWidth = 2; ctx.stroke();
+          padX = W * 0.14; fontFam = "'Plus Jakarta Sans', sans-serif";
+          break;
+        }
+        default: {
+          ctx.strokeStyle = acc + "55"; ctx.lineWidth = 2;
+          ctx.strokeRect(W*0.08, H*0.08, W*0.84, H*0.84);
+          break;
+        }
+      }
+
+      // Dynamic Font Sizing based on length & aspect ratio
+      const maxW = W - padX * 2;
+      const lenFactor = textStr.length > 120 ? 0.78 : textStr.length > 80 ? 0.88 : 1.0;
+      const sizeScale = opts.size === "sm" ? 0.85 : opts.size === "lg" ? 1.15 : 1.0;
+      const baseFont = Math.round(minD * (isWide ? 0.048 : 0.054) * lenFactor * sizeScale);
+
+      ctx.font = `${fontWeight} ${baseFont}px ${fontFam}`;
+      const lines = wrapCanvasText(ctx, qText, maxW);
+      const lineH = baseFont * 1.42;
+      const wmFont = Math.round(minD * 0.025);
+      const wmGap = Math.round(minD * 0.032);
+      const totalBlockH = lines.length * lineH + wmGap + wmFont;
+      const startY = centerY - totalBlockH / 2 + baseFont * 0.38;
+      const anchorX = align === "left" ? padX : align === "right" ? W - padX : W / 2;
+
+      ctx.fillStyle = fg;
+      ctx.textAlign = align;
+      lines.forEach((ln, i) => ctx.fillText(ln, anchorX, startY + i * lineH));
+
+      // Attribution Watermark directly below the Resbob quote block
+      const lastLineY = startY + (lines.length - 1) * lineH;
+      const wmY = lastLineY + baseFont * 0.35 + wmGap;
+      ctx.fillStyle = acc;
+      ctx.font = `600 ${wmFont}px JetBrains Mono, monospace`;
+      ctx.textAlign = align;
+      ctx.fillText(`— ${watermark.toUpperCase()}`, anchorX, wmY);
+      ctx.restore();
+    }
+
+    /* ==========================================================================
+       8. CUSTOM LIQUID GLASS DROPDOWNS (QUOTE & TEMPLATE PORTALS)
+       ========================================================================== */
+    function syncQuoteTriggers() {
+      const gq = getQuoteById(state.galeriQuoteId);
+      const sq = getQuoteById(state.studioQuoteId);
+      const mq = getQuoteById(state.quickCardQuoteId);
+      const setT = (pId, tId, q) => {
+        const p = document.getElementById(pId);
+        const t = document.getElementById(tId);
+        if (p) p.textContent = q.pasal;
+        if (t) t.textContent = q.text;
+      };
+      setT("galeriQuotePasal", "galeriQuotePreview", gq);
+      setT("wpQuotePasal", "wpQuotePreview", gq);
+      setT("studioQuotePasal", "studioQuotePreview", sq);
+      setT("modalQuotePasal", "modalQuotePreview", mq);
+    }
+
+    function syncTemplateTriggers() {
+      const idx = STUDIO_TEMPLATES.findIndex(t => t.id === state.studioTemplate);
+      const tpl = STUDIO_TEMPLATES[idx] || STUDIO_TEMPLATES[0];
+      const idxStr = `${String(idx + 1).padStart(2, "0")}/25`;
+      document.getElementById("studioTplSwatch").style.background = tpl.swatch;
+      document.getElementById("studioTplName").textContent = tpl.name;
+      document.getElementById("studioTplIdx").textContent = idxStr;
+      document.getElementById("modalTplSwatch").style.background = tpl.swatch;
+      document.getElementById("modalTplName").textContent = tpl.name;
+      document.getElementById("modalTplIdx").textContent = idxStr;
+    }
+
+    function positionPortal(menu, triggerEl) {
+      const rect = triggerEl.getBoundingClientRect();
+      const w = Math.min(window.innerWidth - 24, Math.max(270, rect.width));
+      menu.style.width = w + "px";
+      const spaceBelow = window.innerHeight - rect.bottom;
+      if (spaceBelow < 240 && rect.top > 260) {
+        menu.style.top = Math.max(12, rect.top - Math.min(330, rect.top - 16)) + "px";
+      } else {
+        menu.style.top = (rect.bottom + 6) + "px";
+      }
+      menu.style.left = Math.min(window.innerWidth - w - 12, Math.max(12, rect.left)) + "px";
+    }
+
+    function toggleQuotePortal(e, mode) {
+      e.stopPropagation();
+      quotePortalMode = mode;
+      const menu = document.getElementById("quotePortal");
+      const wasOpen = menu.classList.contains("open");
+      closeAllPortals();
+      if (!wasOpen) {
+        menu.innerHTML = `
+          <div class="portal-search-wrap">
+            <input type="text" class="portal-search-input" id="quotePortalSearch" placeholder="Cari pasal atau kutipan..." oninput="renderQuotePortalList(this.value)" onclick="event.stopPropagation()" />
+          </div>
+          <div class="portal-list" id="quotePortalList"></div>`;
+        renderQuotePortalList("");
+        positionPortal(menu, e.currentTarget);
+        menu.classList.add("open");
+        setTimeout(() => document.getElementById("quotePortalSearch")?.focus(), 20);
+      }
+    }
+
+    function renderQuotePortalList(filterText) {
+      const f = (filterText || "").toLowerCase().trim();
+      const activeId = (quotePortalMode === "galeri" || quotePortalMode === "wpSheet")
+        ? state.galeriQuoteId
+        : (quotePortalMode === "modal" ? state.quickCardQuoteId : state.studioQuoteId);
+      const list = state.quotes.filter(q => !f || `${q.pasal} ${q.text}`.toLowerCase().includes(f));
+      const box = document.getElementById("quotePortalList");
+      if (!box) return;
+      box.innerHTML = list.length ? list.map(q => `
+        <button type="button" class="portal-item ${q.id === activeId ? "active" : ""}" onclick="selectPortalQuote(${q.id})">
+          <span style="display:flex;flex-direction:column;gap:0.12rem;min-width:0;flex:1;">
+            <span style="font-size:0.72rem;font-weight:700;color:var(--brand);font-family:var(--font-mono);">${escapeHtml(q.pasal)}</span>
+            <span style="font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(q.text)}</span>
+          </span>
+          <span style="flex-shrink:0;">${q.id === activeId ? "✓" : ""}</span>
+        </button>`).join("") : `<div style="padding:1rem;text-align:center;font-size:0.82rem;color:var(--text-2);">Tidak ditemukan</div>`;
+    }
+
+    function selectPortalQuote(id) {
+      closeAllPortals();
+      if (quotePortalMode === "galeri" || quotePortalMode === "wpSheet") {
+        state.galeriQuoteId = id;
+        syncQuoteTriggers();
+        if (state.view === "galeri") renderGaleriGrid();
+        if (document.getElementById("wpSheet").classList.contains("open")) drawWpSheetCanvas();
+      } else if (quotePortalMode === "modal") {
+        state.quickCardQuoteId = id;
+        state.studioQuoteId = id;
+        syncQuoteTriggers();
+        renderQuickCardCanvas();
+      } else {
+        state.studioQuoteId = id;
+        syncQuoteTriggers();
+        renderStudioCanvas();
+      }
+    }
+
+    function toggleTemplatePortal(e, mode) {
+      e.stopPropagation();
+      templatePortalMode = mode;
+      const menu = document.getElementById("templatePortal");
+      const wasOpen = menu.classList.contains("open");
+      closeAllPortals();
+      if (!wasOpen) {
+        menu.innerHTML = `
+          <div class="portal-search-wrap">
+            <input type="text" class="portal-search-input" id="tplPortalSearch" placeholder="Cari template..." oninput="renderTemplatePortalList(this.value)" onclick="event.stopPropagation()" />
+          </div>
+          <div class="portal-list" id="tplPortalList"></div>`;
+        renderTemplatePortalList("");
+        positionPortal(menu, e.currentTarget);
+        menu.classList.add("open");
+        setTimeout(() => document.getElementById("tplPortalSearch")?.focus(), 20);
+      }
+    }
+
+    function renderTemplatePortalList(filterText) {
+      const f = (filterText || "").toLowerCase().trim();
+      const box = document.getElementById("tplPortalList");
+      if (!box) return;
+      const items = STUDIO_TEMPLATES.map((t, i) => ({ ...t, idx: i })).filter(t => !f || t.name.toLowerCase().includes(f));
+      box.innerHTML = items.length ? items.map(t => `
+        <button type="button" class="portal-item ${t.id === state.studioTemplate ? "active" : ""}" onclick="selectStudioTemplate('${t.id}')">
+          <span style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
+            <span class="lg-swatch" style="background:${t.swatch};"></span>
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${String(t.idx + 1).padStart(2, "0")}/25 · ${escapeHtml(t.name)}</span>
+          </span>
+          <span>${t.id === state.studioTemplate ? "✓" : ""}</span>
+        </button>`).join("") : `<div style="padding:1rem;text-align:center;font-size:0.82rem;color:var(--text-2);">Tidak ditemukan</div>`;
+    }
+
+    function selectStudioTemplate(tplId) {
+      state.studioTemplate = tplId;
+      syncTemplateTriggers();
+      closeAllPortals();
+      if (templatePortalMode === "modal") renderQuickCardCanvas();
+      else renderStudioCanvas();
+    }
+
+    /* ==========================================================================
+       9. TAB 3: GALERI WALLPAPERS & 4-RATIO PREVIEW
+       ========================================================================== */
+    function randomizeGaleriQuote() {
+      const pick = state.quotes[Math.floor(Math.random() * state.quotes.length)];
+      state.galeriQuoteId = pick.id;
+      syncQuoteTriggers();
+      renderGaleriGrid();
+    }
+
+    function syncRatioButtons() {
+      document.querySelectorAll("#galeriRatioToolbar button").forEach(b => b.className = b.dataset.ratio === state.wpRatio ? "btn-primary" : "btn-pill");
+      document.querySelectorAll("#wpSheetRatioBtns button").forEach(b => b.className = b.dataset.wpratio === state.wpRatio ? "btn-primary" : "btn-pill");
+    }
+
+    function setWpRatio(ratio) {
+      if (!RATIO_DIMS[ratio]) return;
+      state.wpRatio = ratio;
+      syncRatioButtons();
+      if (state.view === "galeri") renderGaleriGrid();
+      if (document.getElementById("wpSheet").classList.contains("open")) drawWpSheetCanvas();
+    }
+
+    function renderGaleriGrid() {
+      const grid = document.getElementById("galeriGrid");
+      const q = getQuoteById(state.galeriQuoteId);
+      const dim = RATIO_DIMS[state.wpRatio];
+      syncRatioButtons();
+
+      grid.innerHTML = WP_TEMPLATES.map((t, idx) => `
+        <div class="liquid-card wp-card" onclick="openWpPreview('${t.id}')">
+          <div class="wp-thumb-wrap ${dim.cls}">
+            <canvas id="wpThumb_${t.id}" width="${Math.round(dim.w / 3)}" height="${Math.round(dim.h / 3)}"></canvas>
+          </div>
+          <div class="wp-meta">
+            <span class="wp-name">${escapeHtml(t.name)}</span>
+            <span class="wp-num">${String(idx + 1).padStart(2, "0")}</span>
+          </div>
+        </div>`).join("");
+
+      WP_TEMPLATES.forEach(t => {
+        const c = document.getElementById("wpThumb_" + t.id);
+        if (c) renderDesignToCanvas(c, t, q);
+      });
+    }
+
+    function openWpPreview(tplId) {
+      state.activeWpTemplate = tplId;
+      const tpl = WP_TEMPLATES.find(t => t.id === tplId) || WP_TEMPLATES[0];
+      document.getElementById("wpSheetTitle").textContent = tpl.name;
+      syncRatioButtons();
+      openSheet("wpSheet");
+      drawWpSheetCanvas();
+    }
+
+    function drawWpSheetCanvas() {
+      const dim = RATIO_DIMS[state.wpRatio];
+      const canvas = document.getElementById("wpCanvas");
+      canvas.width = dim.w;
+      canvas.height = dim.h;
+      document.getElementById("wpSheetDims").textContent = `${dim.w}×${dim.h} PNG`;
+      const tpl = WP_TEMPLATES.find(t => t.id === state.activeWpTemplate) || WP_TEMPLATES[0];
+      renderDesignToCanvas(canvas, tpl, getQuoteById(state.galeriQuoteId));
+    }
+
+    function downloadWpPng() {
+      const a = document.createElement("a");
+      a.download = `kitabresbob-${state.activeWpTemplate}-${state.wpRatio.replace(":", "x")}.png`;
+      a.href = document.getElementById("wpCanvas").toDataURL("image/png");
+      a.click();
+      showToast("Wallpaper HD diunduh");
+    }
+
+    /* ==========================================================================
+       10. TAB 4: LAB (STUDIO PNG, TES MENTALITAS, ACAK & KAMUS, SEJARAH)
+       ========================================================================== */
+    function switchLabTab(tab) {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lab === tab));
+      document.querySelectorAll(".lab-panel").forEach(p => p.classList.toggle("active", p.id === "lab-" + tab));
+      if (tab === "studio") renderStudioCanvas();
+      if (tab === "quiz") initQuiz();
+      if (tab === "kamus") { rollRandomLab(); renderKamusList(); }
+      if (tab === "sejarah") renderSejarah();
+    }
+
+    function setStudioRatio(r) {
+      state.studioRatio = r;
+      document.querySelectorAll("#studioRatioBtns button").forEach(b => b.className = b.dataset.sratio === r ? "btn-primary" : "btn-pill");
+      renderStudioCanvas();
+    }
+    function setStudioAlign(a) {
+      state.studioAlign = a;
+      document.querySelectorAll("#studioAlignBtns button").forEach(b => b.className = b.dataset.salign === a ? "btn-primary" : "btn-pill");
+      renderStudioCanvas();
+    }
+    function setStudioSize(s) {
+      state.studioSize = s;
+      document.querySelectorAll("#studioSizeBtns button").forEach(b => b.className = b.dataset.ssize === s ? "btn-primary" : "btn-pill");
+      renderStudioCanvas();
+    }
+    function randomizeStudioStyle() {
+      const rnd = STUDIO_TEMPLATES[Math.floor(Math.random() * STUDIO_TEMPLATES.length)];
+      state.studioTemplate = rnd.id;
+      syncTemplateTriggers();
+      renderStudioCanvas();
+    }
+
+    function renderStudioCanvas() {
+      const c = document.getElementById("studioCanvas");
+      if (!c) return;
+      const dim = RATIO_DIMS[state.studioRatio];
+      c.width = dim.w; c.height = dim.h;
+      const tpl = STUDIO_TEMPLATES.find(t => t.id === state.studioTemplate) || STUDIO_TEMPLATES[0];
+      renderDesignToCanvas(c, tpl, getQuoteById(state.studioQuoteId), {
+        align: state.studioAlign,
+        size: state.studioSize,
+        customText: state.studioCustomText
+      });
+    }
+
+    function downloadStudioPng() {
+      const a = document.createElement("a");
+      a.download = `kitabresbob-studio-${state.studioTemplate}.png`;
+      a.href = document.getElementById("studioCanvas").toDataURL("image/png");
+      a.click();
+      showToast("Kartu HD PNG diunduh");
+    }
+
+    function openCardModal(id) {
+      state.quickCardQuoteId = id;
+      state.studioQuoteId = id;
+      syncQuoteTriggers();
+      syncTemplateTriggers();
+      openSheet("cardSheet");
+      renderQuickCardCanvas();
+    }
+    function renderQuickCardCanvas() {
+      const c = document.getElementById("quickCardCanvas");
+      c.width = 1080; c.height = 1350;
+      const tpl = STUDIO_TEMPLATES.find(t => t.id === state.studioTemplate) || STUDIO_TEMPLATES[0];
+      renderDesignToCanvas(c, tpl, getQuoteById(state.quickCardQuoteId));
+    }
+    function downloadQuickCard() {
+      const a = document.createElement("a");
+      a.download = `kitabresbob-pasal-${state.quickCardQuoteId}.png`;
+      a.href = document.getElementById("quickCardCanvas").toDataURL("image/png");
+      a.click();
+      showToast("Kartu PNG diunduh");
+    }
+
+    /* Tes Mentalitas: 30-Question Rolling Pool + Anti-Uniform Option Shuffler */
+    let quizIdx = 0, quizScore = 0, quizActive = [], usedQuestionIds = [];
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateAntiPatternSlots() {
+      // Guarantees all 4 distinct letters (0,1,2,3) appear across the 5 questions, never uniform
+      const base = shuffleArr([0, 1, 2, 3]);
+      base.push(Math.floor(Math.random() * 4));
+      return shuffleArr(base);
+    }
+
+    function initQuiz() {
+      let pool = QUIZ_BANK.filter(item => !usedQuestionIds.includes(item.id));
+      if (pool.length < 5) { usedQuestionIds = []; pool = [...QUIZ_BANK]; }
+      const picked = shuffleArr(pool).slice(0, 5);
+      picked.forEach(p => usedQuestionIds.push(p.id));
+
+      const targetSlots = generateAntiPatternSlots();
+      quizActive = picked.map((item, i) => {
+        const topOpt = item.opts.find(o => o.s === 4);
+        const others = shuffleArr(item.opts.filter(o => o.s !== 4));
+        const arranged = new Array(4);
+        const bestSlot = targetSlots[i];
+        arranged[bestSlot] = topOpt;
+        let oIdx = 0;
+        for (let s = 0; s < 4; s++) if (s !== bestSlot) arranged[s] = others[oIdx++];
+        return { ...item, opts: arranged };
+      });
+      quizIdx = 0; quizScore = 0;
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      const box = document.getElementById("quizContainer");
+      if (!box) return;
+      if (quizIdx >= quizActive.length) {
+        const pct = Math.round((quizScore / (quizActive.length * 4)) * 100);
+        const rank = pct >= 85 ? "Suhu Resbob Mentality" : pct >= 70 ? "Penjaga Pasal" : pct >= 50 ? "Kader Nicegang" : "Warga Sipil Tertib";
+        const desc = pct >= 85 ? "Mental baja, anti-baper, fokus cari uang bukan cari muka."
+          : pct >= 70 ? "Paham filosofi abu-abu dan tahu kapan harus diam lalu membuktikan."
+          : pct >= 50 ? "Sudah mulai kebal sindiran, tinggal perbanyak jam terbang."
+          : "Masih terlalu rapi dan sering mikirin omongan orang. Yuk baca ulang Pasal 1–10!";
+        box.innerHTML = `
+          <div style="text-align:center;">
+            <span class="badge">Hasil Tes Mentalitas</span>
+            <h3 style="font-size:1.55rem;margin:0.75rem 0 0.4rem;">${pct}% · ${rank}</h3>
+            <p style="color:var(--text-2);margin:0 0 1.1rem;font-size:0.9rem;line-height:1.5;">${desc}</p>
+            <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;">
+              <button class="btn-primary" onclick="downloadQuizResultPng(${pct}, '${rank}')">Unduh Kartu Hasil PNG</button>
+              <button class="btn-pill" onclick="initQuiz()">Ulangi Tes (Soal Baru)</button>
+            </div>
+          </div>`;
+        return;
+      }
+      const item = quizActive[quizIdx];
+      const letters = ["A", "B", "C", "D"];
+      const prog = Math.round((quizIdx / quizActive.length) * 100);
+      box.innerHTML = `
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${prog}%;"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;gap:0.5rem;">
+          <span class="badge">Pertanyaan ${quizIdx + 1} dari ${quizActive.length}</span>
+          <span style="font-size:0.78rem;color:var(--text-2);">Bank: 30 Soal Rolling</span>
+        </div>
+        <h3 style="margin:0 0 1rem;font-size:1.08rem;line-height:1.45;">${escapeHtml(item.q)}</h3>
+        <div style="display:grid;gap:0.55rem;">
+          ${item.opts.map((o, i) => `
+            <button class="btn-pill" style="justify-content:flex-start;padding:0.75rem 1rem;text-align:left;white-space:normal;" onclick="answerQuiz(${o.s})">
+              <span class="badge" style="margin-right:0.5rem;flex-shrink:0;">${letters[i]}</span>
+              <span>${escapeHtml(o.t)}</span>
+            </button>`).join("")}
+        </div>`;
+    }
+
+    function answerQuiz(val) { quizScore += val; quizIdx++; renderQuizStep(); }
+
+    function downloadQuizResultPng(pct, rank) {
+      const c = document.createElement("canvas");
+      c.width = 1080; c.height = 1080;
+      renderDesignToCanvas(c, STUDIO_TEMPLATES[1], {
+        id: pct,
+        pasal: `Tes Mentalitas ${pct}%`,
+        text: `${rank} — Mentalitas telah teruji di arsip KitabResbob.`
+      });
+      const a = document.createElement("a");
+      a.download = `kitabresbob-mentalitas-${pct}.png`;
+      a.href = c.toDataURL("image/png");
+      a.click();
+      showToast("Kartu hasil PNG diunduh");
+    }
+
+    function rollRandomLab() {
+      const q = state.quotes[Math.floor(Math.random() * state.quotes.length)];
+      state.gachaId = q.id;
+      document.getElementById("labRandomText").textContent = `“${q.text}”`;
+      document.getElementById("labRandomMeta").textContent = `${q.pasal} · ${q.source}`;
+    }
+
+    function renderKamusList() {
+      const f = (document.getElementById("kamusSearch")?.value || "").toLowerCase().trim();
+      const list = GLOSSARY.filter(g => !f || `${g.term} ${g.cat} ${g.def}`.toLowerCase().includes(f));
+      document.getElementById("glossaryGrid").innerHTML = list.map(g => `
+        <div class="liquid-card" style="padding:1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+            <strong style="font-size:0.94rem;">${escapeHtml(g.term)}</strong>
+            <span class="badge">${escapeHtml(g.cat)}</span>
+          </div>
+          <p style="margin:0;font-size:0.84rem;color:var(--text-2);line-height:1.5;">${escapeHtml(g.def)}</p>
+        </div>`).join("");
+    }
+
+    function renderSejarah() {
+      document.getElementById("timelineContainer").innerHTML = TIMELINE.map(t => `
+        <div class="liquid-card tl-item">
+          <span class="badge" style="margin-bottom:0.4rem;">${escapeHtml(t.era)}</span>
+          <h4 style="margin:0 0 0.25rem;font-size:0.98rem;">${escapeHtml(t.title)}</h4>
+          <p style="margin:0;font-size:0.84rem;color:var(--text-2);line-height:1.55;">${escapeHtml(t.desc)}</p>
+        </div>`).join("");
+    }
+
+    /* ==========================================================================
+       11. SPOTLIGHT, FOKUS, JSON BACKUP & HIDDEN ADMIN CMS
+       ========================================================================== */
+    function openSpotlight() {
+      document.getElementById("spotlightOverlay").classList.add("open");
+      const inp = document.getElementById("spotlightInput");
+      inp.value = ""; inp.focus();
+      renderSpotlight();
+    }
+    function closeSpotlight() { document.getElementById("spotlightOverlay").classList.remove("open"); }
+    function renderSpotlight() {
+      const q = document.getElementById("spotlightInput").value.toLowerCase().trim();
+      const res = state.quotes.filter(x => !q || `${x.pasal} ${x.text} ${x.source} ${(x.tags||[]).join(" ")}`.toLowerCase().includes(q)).slice(0, 12);
+      document.getElementById("spotlightResults").innerHTML = res.map(x => `
+        <div class="spot-item" onclick="closeSpotlight();state.heroId=${x.id};switchView('beranda');renderBeranda();">
+          <span style="font-size:0.74rem;color:var(--brand);font-family:var(--font-mono);">${escapeHtml(x.pasal)} · ${escapeHtml(x.source)}</span>
+          <span style="font-size:0.9rem;">${escapeHtml(x.text)}</span>
+        </div>`).join("");
+    }
+
+    function openFocusMode(startId) {
+      const scroller = document.getElementById("focusScroller");
+      const list = state.safeMode ? state.quotes.filter(q => !q.nsfw) : state.quotes;
+      scroller.innerHTML = list.map(q => `
+        <div class="focus-slide" id="fslide_${q.id}">
+          <span class="badge" style="margin-bottom:1.1rem;">${escapeHtml(q.pasal)} · ${escapeHtml(q.source)}</span>
+          <blockquote style="font-family:var(--font-serif);font-size:clamp(1.35rem,4vw,2.15rem);max-width:42rem;line-height:1.42;margin:0 0 1.4rem;">“${escapeHtml(q.text)}”</blockquote>
+          <div style="display:flex;gap:0.5rem;">
+            <button class="btn-pill" onclick="copyQuoteById(${q.id})">Salin</button>
+            <button class="btn-pill" onclick="toggleFav(${q.id})">${state.favs.includes(q.id) ? "★ Favorit" : "☆ Favorit"}</button>
+          </div>
+        </div>`).join("");
+      document.getElementById("focusOverlay").classList.add("open");
+      if (startId) {
+        const el = document.getElementById("fslide_" + startId);
+        if (el) el.scrollIntoView({ behavior: "instant" });
+      }
+    }
+    function closeFocusMode() { document.getElementById("focusOverlay").classList.remove("open"); }
+
+    function exportLocalJson() {
+      const blob = new Blob([JSON.stringify({ version: "5.4.4", exportedAt: new Date().toISOString(), quotes: state.quotes, favs: state.favs, site: state.site }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.download = "kitabresbob-v5.4.4-backup.json";
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      showToast("Cadangan JSON diunduh");
+    }
+
+    function importLocalJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.quotes)) state.quotes = data.quotes;
+          if (Array.isArray(data.favs)) state.favs = data.favs;
+          if (data.site) state.site = { ...DEFAULT_SITE, ...data.site };
+          saveState();
+          syncQuoteTriggers();
+          renderBeranda();
+          renderPasal();
+          showToast("Data JSON berhasil dipulihkan");
+        } catch (err) { showToast("File JSON tidak valid"); }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function confirmResetLocalData() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state.quotes = JSON.parse(JSON.stringify(BASE_QUOTES));
+      state.favs = [];
+      state.site = { ...DEFAULT_SITE };
+      syncQuoteTriggers();
+      renderBeranda();
+      renderPasal();
+      closeSheet("resetConfirmSheet");
+      showToast("Data lokal direset ke bawaan");
+    }
+
+    /* Hidden Admin CMS */
+    function handleSecretTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => secretTapCount = 0, 1200);
+      if (secretTapCount >= 4) { secretTapCount = 0; openAdminGate(); }
+    }
+    function openAdminGate() { openSheet("adminSheet"); syncAdminView(); }
+    function syncAdminView() {
+      document.getElementById("adminLoginBox").style.display = state.adminAuthed ? "none" : "flex";
+      document.getElementById("adminDashBox").style.display = state.adminAuthed ? "block" : "none";
+      document.getElementById("adminLogoutBtn").style.display = state.adminAuthed ? "inline-flex" : "none";
+      if (state.adminAuthed) {
+        renderAdminQuotes();
+        document.getElementById("admQrVisible").checked = state.site.qrVisible;
+        document.getElementById("admQrHandle").value = state.site.qrHandle || "";
+        document.getElementById("admQrTitle").value = state.site.qrTitle;
+        document.getElementById("admQrMsg").value = state.site.qrMsg;
+        document.getElementById("supabaseSqlBlock").textContent = SUPABASE_SQL;
+      }
+    }
+    function adminLogin() {
+      const em = document.getElementById("adminEmail").value.trim();
+      const pw = document.getElementById("adminPass").value.trim();
+      if (em === "admin@kitabresbob.id" && pw === "resbob2026") {
+        state.adminAuthed = true;
+        syncAdminView();
+        showToast("Masuk Admin CMS");
+      } else showToast("Email atau PIN salah");
+    }
+    function adminLogout() { state.adminAuthed = false; syncAdminView(); showToast("Keluar dari CMS"); }
+    function switchAdminTab(t) {
+      document.querySelectorAll("[data-admtab]").forEach(b => b.className = b.dataset.admtab === t ? "btn-primary" : "btn-pill");
+      document.getElementById("adm-quotes").style.display = t === "quotes" ? "block" : "none";
+      document.getElementById("adm-qr").style.display = t === "qr" ? "flex" : "none";
+      document.getElementById("adm-supabase").style.display = t === "supabase" ? "flex" : "none";
+    }
+    function renderAdminQuotes() {
+      const q = (document.getElementById("admSearch")?.value || "").toLowerCase();
+      const list = state.quotes.filter(x => !q || `${x.pasal} ${x.text}`.toLowerCase().includes(q));
+      document.getElementById("admQuoteList").innerHTML = list.map(x => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.6rem 0.75rem;border-radius:0.75rem;border:1px solid var(--glass-border);background:var(--glass-card);">
+          <div style="min-width:0;">
+            <div style="font-size:0.74rem;font-weight:600;color:var(--text-2);font-family:var(--font-mono);">${escapeHtml(x.pasal)} · ${escapeHtml(x.source)}</div>
+            <div style="font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(x.text)}</div>
+          </div>
+          <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+            <button class="btn-pill" style="padding:0.3rem 0.6rem;font-size:0.74rem;" onclick="openAdminQuoteForm(${x.id})">Edit</button>
+            <button class="btn-pill btn-danger" style="padding:0.3rem 0.6rem;font-size:0.74rem;" onclick="deleteAdminQuote(${x.id})">Hapus</button>
+          </div>
+        </div>`).join("");
+    }
+    function openAdminQuoteForm(id) {
+      document.getElementById("admQuoteForm").style.display = "block";
+      if (id) {
+        const q = getQuoteById(id);
+        document.getElementById("admEditId").value = q.id;
+        document.getElementById("admPasal").value = q.pasal;
+        document.getElementById("admSource").value = q.source;
+        document.getElementById("admTag").value = (q.tags && q.tags[0]) || "Mentalitas";
+        document.getElementById("admText").value = q.text;
+        document.getElementById("admNsfw").checked = !!q.nsfw;
+      } else {
+        document.getElementById("admEditId").value = "";
+        document.getElementById("admPasal").value = "";
+        document.getElementById("admSource").value = "ResbobPedia";
+        document.getElementById("admTag").value = "Mentalitas";
+        document.getElementById("admText").value = "";
+        document.getElementById("admNsfw").checked = false;
+      }
+    }
+    function saveAdminQuote() {
+      const id = Number(document.getElementById("admEditId").value);
+      const pasal = document.getElementById("admPasal").value.trim();
+      const source = document.getElementById("admSource").value.trim() || "ResbobPedia";
+      const tag = document.getElementById("admTag").value.trim() || "Mentalitas";
+      const text = document.getElementById("admText").value.trim();
+      const nsfw = document.getElementById("admNsfw").checked;
+      if (!pasal || !text) return showToast("Lengkapi pasal & teks");
+      if (id) {
+        const idx = state.quotes.findIndex(q => q.id === id);
+        if (idx >= 0) state.quotes[idx] = { ...state.quotes[idx], pasal, source, tags: [tag], text, nsfw };
+      } else {
+        const maxId = state.quotes.reduce((m, q) => Math.max(m, q.id), 0);
+        state.quotes.unshift({ id: maxId + 1, pasal, source, tags: [tag], text, nsfw });
+      }
+      saveState();
+      document.getElementById("admQuoteForm").style.display = "none";
+      renderAdminQuotes(); syncQuoteTriggers(); renderBeranda(); renderPasal();
+      showToast("Pasal disimpan");
+    }
+    function deleteAdminQuote(id) {
+      state.quotes = state.quotes.filter(q => q.id !== id);
+      saveState();
+      renderAdminQuotes(); syncQuoteTriggers(); renderBeranda(); renderPasal();
+      showToast("Pasal dihapus");
+    }
+
+    function uploadCompressedQr(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 512;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio); h = Math.round(h * ratio);
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          state.site.qrImage = c.toDataURL("image/jpeg", 0.86);
+          saveState();
+          renderBeranda();
+          showToast("Gambar QRIS dikompresi & diperbarui");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+    function resetQrImage() { state.site.qrImage = ""; saveState(); renderBeranda(); showToast("Gambar QRIS direset"); }
+    function saveSiteSettings() {
+      state.site.qrVisible = document.getElementById("admQrVisible").checked;
+      state.site.qrHandle = document.getElementById("admQrHandle").value.trim();
+      state.site.qrTitle = document.getElementById("admQrTitle").value.trim();
+      state.site.qrMsg = document.getElementById("admQrMsg").value.trim();
+      saveState();
+      renderBeranda();
+      showToast("Pengaturan QR disimpan");
+    }
+
+    const SUPABASE_SQL = `-- KitabResbob v5.4.4 Supabase PostgreSQL Schema
+create table public.pasal (
+  id bigint generated by default as identity primary key,
+  pasal text not null,
+  source text not null default 'ResbobPedia',
+  tags text[] not null default '{}',
+  text text not null,
+  nsfw boolean not null default false,
+  created_at timestamptz default now()
+);
+
+create table public.site_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz default now()
+);
+
+create table public.qr_donation_config (
+  id int primary key default 1,
+  visible boolean not null default true,
+  handle text not null default '@nicegang.archive',
+  title text not null,
+  message text not null,
+  qr_image_url text,
+  updated_at timestamptz default now()
+);
+
+alter table public.pasal enable row level security;
+alter table public.site_settings enable row level security;
+alter table public.qr_donation_config enable row level security;
+create policy "Public read pasal" on public.pasal for select using (true);
+create policy "Public read qr" on public.qr_donation_config for select using (true);`;
+
+    function copySupabaseSql() { copyText(SUPABASE_SQL, "SQL Schema disalin"); }
+
+    /* ==========================================================================
+       12. MODALS, PORTALS & KEYBOARD SHORTCUTS
+       ========================================================================== */
+    function openSheet(id) { document.getElementById(id)?.classList.add("open"); }
+    function closeSheet(id) { document.getElementById(id)?.classList.remove("open"); }
+    function closeAllPortals() {
+      document.getElementById("templatePortal")?.classList.remove("open");
+      document.getElementById("quotePortal")?.classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".portal-menu") && !e.target.closest(".lg-dropdown-trigger")) closeAllPortals();
+    });
+
+    window.addEventListener("scroll", () => {
+      if (document.getElementById("templatePortal").classList.contains("open") ||
+          document.getElementById("quotePortal").classList.contains("open")) {
+        closeAllPortals();
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", updateNavPills);
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSpotlight(); }
+      else if (e.key === "Escape") {
+        closeSpotlight();
+        closeAllPortals();
+        closeFocusMode();
+        document.querySelectorAll(".overlay.open").forEach(o => o.classList.remove("open"));
+      }
+    });
+
+    /* Init Application */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.setAttribute("data-font", state.font);
+      document.documentElement.style.fontSize = FONT_PX[state.font] || "16px";
+      syncAppearanceButtons();
+      syncQuoteTriggers();
+      syncTemplateTriggers();
+      renderTagChips();
+      renderBeranda();
+      renderPasal();
+      renderSejarah();
+      setTimeout(updateNavPills, 60);
+    });
+  </script>
+</body>
+</html>

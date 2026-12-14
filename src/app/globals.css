@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Penyesuaian kecil agar <Link> (anchor) tampil identik dengan <button>/<div> versi HTML asli. */
+a.brand,
+a.nav-btn,
+a.mob-btn,
+a.btn-pill,
+a.btn-primary,
+a.secret-lock {
+  text-decoration: none;
+}
+a.brand {
+  color: inherit;
+}
+a.nav-btn,
+a.secret-lock {
+  display: inline-block;
+}
+.sr-only-hp {
+  position: absolute;
+  left: -9999px;
+}
